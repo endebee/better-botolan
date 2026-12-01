@@ -40,10 +40,22 @@ const STEPS: Step[] = [
     body: "Transparency holds the budget, the independently audited finances from the Commission on Audit, and the town's projects — in plain language.",
   },
   {
+    target: '[data-tour="transparency"]',
+    fallback: '[data-tour="menu"]',
+    title: "Citizen's Charter",
+    body: "Inside Transparency you'll also find the Citizen's Charter — exactly what to bring, the fees, and how long each government service should take.",
+  },
+  {
     target: '[data-tour="government"]',
     fallback: '[data-tour="menu"]',
     title: 'Find offices & officials',
     body: 'Government lists the municipal offices, departments, and your elected officials, with how to reach each one.',
+  },
+  {
+    target: '[data-tour="government"]',
+    fallback: '[data-tour="menu"]',
+    title: 'Directory',
+    body: 'Inside Government, the Directory lets you look up any office or official and exactly how to contact them.',
   },
   {
     target: '[data-tour="help"]',
