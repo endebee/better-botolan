@@ -256,7 +256,11 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-0.5">
               {NAV.map(group =>
                 group.items ? (
-                  <div key={group.label} className="relative group">
+                  <div
+                    key={group.label}
+                    className="relative group"
+                    data-tour={group.label.toLowerCase()}
+                  >
                     {group.href ? (
                       <Link
                         to={group.href}
@@ -353,6 +357,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(open => !open)}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
+              data-tour="menu"
               className="lg:hidden rounded-md p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
             >
               <span className="sr-only">Toggle main menu</span>

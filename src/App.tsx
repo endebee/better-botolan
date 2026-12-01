@@ -4,6 +4,7 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
 import ScrollToTop from './components/ui/ScrollToTop';
+import GuidedTour from './components/tour/GuidedTour';
 import Services from './pages/Services';
 import Document from './pages/Document';
 import StaticPage from './pages/StaticPage';
@@ -101,6 +102,7 @@ function App() {
                 </Routes>
               </main>
               <Footer />
+              <GuidedTour />
             </div>
           </SearchModalProvider>
         </NuqsAdapter>

@@ -155,9 +155,9 @@ export const schools: School[] = [
   { name: 'Poonbato Integrated School', sector: 'Public', level: 'Integrated' },
   { name: 'Porac Integrated School', sector: 'Public', level: 'Integrated' },
   {
-    name: 'San Isidro Elementary School',
+    name: 'San Isidro Integrated School',
     sector: 'Public',
-    level: 'Elementary',
+    level: 'Integrated',
   },
   { name: 'San Juan Integrated School', sector: 'Public', level: 'Integrated' },
   {

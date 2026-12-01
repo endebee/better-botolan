@@ -55,6 +55,7 @@ export default function Hero() {
           <form
             onSubmit={handleSearch}
             role="search"
+            data-tour="search"
             className="mx-auto mt-10 flex max-w-3xl flex-col gap-2 border border-white/20 bg-white p-2 sm:flex-row"
           >
             <label htmlFor="hero-search" className="sr-only">
