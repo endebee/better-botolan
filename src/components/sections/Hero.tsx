@@ -27,25 +27,23 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-primary-900 text-white">
-      {/* Mount Pinatubo backdrop (public/images/pinatubo-hero.svg) */}
+    // Masthead — Mount Pinatubo backdrop under a navy scrim for legibility.
+    <section className="relative overflow-hidden text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10"
+        className="absolute inset-0"
         style={{
           backgroundImage:
-            'linear-gradient(to bottom, rgba(1, 92, 16, 0.7), rgba(2, 86, 60, 0.5) 45%, rgba(30, 75, 70, 0.8)), url(/images/pinatubo.jpg)',
+            'linear-gradient(to bottom, rgba(8, 40, 110, 0.86), rgba(10, 68, 189, 0.72) 55%, rgba(8, 40, 110, 0.9)), url(/images/pinatubo.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       />
-
-      <div className="relative z-20 container mx-auto px-4 py-16 md:py-24 text-center">
-        <p className="mb-6 font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-primary-100">
+      <div className="relative z-10 container mx-auto px-4 py-16 md:py-20 text-center">
+        <p className="mb-5 font-mono text-xs uppercase tracking-[0.25em] text-primary-100">
           {siteConfig.name}, {siteConfig.province}
         </p>
-
-        <h1 className="mx-auto max-w-4xl text-4xl md:text-6xl font-bold tracking-tight leading-tight">
+        <h1 className="mx-auto max-w-4xl text-4xl md:text-6xl font-bold tracking-tight leading-tight text-white">
           Public Information for {siteConfig.shortName}, Malighay Panlumateng.
         </h1>
 
@@ -57,13 +55,13 @@ export default function Hero() {
           <form
             onSubmit={handleSearch}
             role="search"
-            className="mx-auto mt-10 flex max-w-3xl flex-col gap-2 rounded-lg bg-white p-2 shadow-xl sm:flex-row"
+            className="mx-auto mt-10 flex max-w-3xl flex-col gap-2 border border-white/20 bg-white p-2 sm:flex-row"
           >
             <label htmlFor="hero-search" className="sr-only">
               Search services, offices and public records
             </label>
             <div className="flex flex-1 items-center gap-3 px-3">
-              <Search className="h-5 w-5 text-gray-400" aria-hidden="true" />
+              <Search className="h-5 w-5 text-gray-500" aria-hidden="true" />
               <input
                 id="hero-search"
                 type="search"
@@ -93,7 +91,7 @@ export default function Hero() {
                 <li key={topic.slug}>
                   <Link
                     to={`/services/${topic.slug}`}
-                    className="inline-block rounded-full bg-white/10 px-4 py-2 text-sm font-medium hover:bg-white/20"
+                    className="inline-block border border-white/25 bg-white/10 px-4 py-2 text-sm font-medium hover:bg-white/20"
                   >
                     {topic.category}
                   </Link>

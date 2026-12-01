@@ -7,6 +7,7 @@ import { Heading } from '../components/ui/Heading';
 import { Text } from '../components/ui/Text';
 import SEO from '../components/SEO';
 import LocalProjectsTracker from '../components/projects/LocalProjectsTracker';
+import CoaDevProjects from '../components/projects/CoaDevProjects';
 import BudgetDisclaimers from '../components/sections/BudgetDisclaimers';
 import { useBotolanBudget } from '../hooks/useBotolanBudget';
 import { siteConfig } from '../config/site';
@@ -69,13 +70,20 @@ export default function Projects() {
 
         <Heading level={1}>Projects</Heading>
         <Text className="mt-2 max-w-3xl text-gray-600">
-          Two views of public projects in {siteConfig.shortName}: the
-          municipality&apos;s own capital projects, and the national-government
-          budget lines that name the town.
+          Public projects in {siteConfig.shortName}, most trustworthy first: the
+          Commission on Audit&apos;s verified record of the town&apos;s own
+          development projects, the municipality&apos;s capital-project tracker,
+          and the national-government budget lines that name the town.
         </Text>
 
-        {/* Botolan's own 2025 capital projects */}
+        {/* COA-verified development projects (authoritative, 2022–2025) */}
         <div className="mt-8">
+          <CoaDevProjects />
+        </div>
+
+        {/* Botolan's own capital projects */}
+        <hr className="my-12 border-gray-200" />
+        <div>
           <LocalProjectsTracker />
         </div>
 

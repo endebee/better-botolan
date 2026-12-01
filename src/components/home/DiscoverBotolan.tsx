@@ -98,7 +98,7 @@ export default function DiscoverBotolan() {
                   key={item.id}
                   to={cfg.href}
                   className={cn(
-                    'group relative flex flex-col justify-end overflow-hidden rounded-2xl bg-gradient-to-br from-primary-700 via-primary-800 to-blue-900 p-6 text-white shadow-sm transition-all duration-300 hover:shadow-xl',
+                    'group relative flex flex-col justify-end overflow-hidden rounded-2xl bg-primary-800 p-6 text-white shadow-sm transition-all duration-300 hover:shadow-xl',
                     cfg.span
                   )}
                 >
@@ -163,7 +163,7 @@ export default function DiscoverBotolan() {
                     Explore
                     <ArrowRight className="h-4 w-4" />
                   </span>
-                  <span className="text-[11px] text-gray-400">
+                  <span className="text-[11px] text-gray-500">
                     {item.source}
                   </span>
                 </div>

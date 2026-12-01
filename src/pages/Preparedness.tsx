@@ -87,6 +87,7 @@ export default function Preparedness() {
           items={[{ label: 'Home', href: '/' }, { label: 'Safety' }]}
         />
         <SectionHeading
+          level={1}
           kicker="Stay Safe"
           title="Disaster Preparedness & Safety"
           description="Live weather, hazard information, evacuation guidance, and what to do before, during, and after a disaster in Botolan."
@@ -97,7 +98,7 @@ export default function Preparedness() {
         </div>
 
         {/* Emergency banner */}
-        <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-primary-700 to-blue-800 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-primary-800 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Siren className="h-8 w-8 shrink-0" aria-hidden="true" />
             <div>
@@ -173,7 +174,7 @@ export default function Preparedness() {
                   : 'Loading current conditions…'}
               </p>
             )}
-            <p className="mt-4 text-xs text-gray-400">
+            <p className="mt-4 text-xs text-gray-500">
               Source: Open-Meteo. For storm signals and warnings, always follow
               PAGASA and the MDRRMO.
             </p>
@@ -256,7 +257,7 @@ export default function Preparedness() {
                       {tool.name}
                     </p>
                     <ExternalLink
-                      className="h-4 w-4 text-gray-400 group-hover:text-primary-600"
+                      className="h-4 w-4 text-gray-500 group-hover:text-primary-600"
                       aria-hidden="true"
                     />
                   </div>
@@ -401,9 +402,9 @@ function WeatherStat({
 }) {
   return (
     <div className="rounded-lg bg-gray-50 p-2">
-      <Icon className="mx-auto h-4 w-4 text-gray-400" aria-hidden="true" />
+      <Icon className="mx-auto h-4 w-4 text-gray-500" aria-hidden="true" />
       <p className="mt-1 text-sm font-bold text-gray-900">{value}</p>
-      <p className="text-[10px] text-gray-400">{label}</p>
+      <p className="text-[10px] text-gray-500">{label}</p>
     </div>
   );
 }
@@ -428,10 +429,10 @@ function AdvisoryLink({
         <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary-700">
           {title}
         </span>
-        <span className="block text-xs text-gray-400">{sub}</span>
+        <span className="block text-xs text-gray-500">{sub}</span>
       </span>
       <ExternalLink
-        className="h-4 w-4 text-gray-400 group-hover:text-primary-600"
+        className="h-4 w-4 text-gray-500 group-hover:text-primary-600"
         aria-hidden="true"
       />
     </a>

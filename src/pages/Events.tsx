@@ -198,6 +198,7 @@ export default function Events() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Calendar"
           title="Events & Holidays"
           description="National holidays, town fiestas, and local government activities for Botolan."
@@ -218,7 +219,7 @@ export default function Events() {
                     'flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all',
                     on
                       ? 'border-gray-200 bg-white text-gray-700 shadow-sm'
-                      : 'border-transparent bg-gray-100 text-gray-400'
+                      : 'border-transparent bg-gray-100 text-gray-500'
                   )}
                 >
                   <span
@@ -309,7 +310,7 @@ export default function Events() {
                 </div>
               </div>
 
-              <div className="mb-1 grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <div className="mb-1 grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {WEEKDAYS.map(w => (
                   <div key={w} className="py-1">
                     {w}
@@ -346,7 +347,7 @@ export default function Events() {
                             : hasEvents
                               ? 'hover:scale-[1.04] hover:bg-primary-50'
                               : isWeekend
-                                ? 'text-gray-400 hover:bg-gray-50'
+                                ? 'text-gray-500 hover:bg-gray-50'
                                 : 'text-gray-700 hover:bg-gray-50'
                       )}
                       aria-label={`${longDate.format(date)}${
@@ -390,7 +391,7 @@ export default function Events() {
                   {longDate.format(selectedDate)}
                 </p>
                 {selectedEvents.length === 0 ? (
-                  <p className="mt-3 text-sm text-gray-400">
+                  <p className="mt-3 text-sm text-gray-500">
                     No events on this day.
                   </p>
                 ) : (
@@ -421,7 +422,7 @@ export default function Events() {
                   <h3 className="font-bold text-gray-900">Upcoming</h3>
                 </div>
                 {upcoming.length === 0 ? (
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-gray-500">
                     No upcoming events for the selected filters.
                   </p>
                 ) : (
@@ -450,7 +451,7 @@ export default function Events() {
               Upcoming events
             </h2>
             {upcomingAll.length === 0 ? (
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-500">
                 No upcoming events for the selected filters.
               </p>
             ) : (
@@ -656,7 +657,7 @@ function EventModal({
           {event.description ? (
             <p className="leading-relaxed text-gray-700">{event.description}</p>
           ) : (
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-gray-500">
               A {CATEGORY_LABELS[event.category].toLowerCase()} in Botolan.
             </p>
           )}

@@ -49,7 +49,7 @@ export default function NtaGauge({
   const dash = (pct / 100) * CIRC;
 
   return (
-    <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-primary-700 via-primary-800 to-blue-900 p-6 text-white shadow-[var(--bb-shadow-lift,0_20px_40px_rgba(2,6,23,.25))] sm:p-8">
+    <div className="overflow-hidden rounded-3xl bg-primary-800 p-6 text-white shadow-[var(--bb-shadow-lift,0_20px_40px_rgba(2,6,23,.25))] sm:p-8">
       <div className="flex flex-col items-center gap-8 sm:flex-row sm:gap-10">
         {/* Radial gauge */}
         <div className="relative shrink-0">

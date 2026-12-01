@@ -217,7 +217,7 @@ function TourStop({
               href={a.source.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-xs text-gray-400 underline hover:text-primary-700"
+              className="inline-flex items-center gap-1 text-xs text-gray-500 underline hover:text-primary-700"
             >
               {a.source.label}
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -299,7 +299,7 @@ export default function Tourism() {
 
       <div className="container mx-auto px-4 py-14">
         {/* Intro */}
-        <div className="mb-12 rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-6 sm:p-8">
+        <div className="mb-12 rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
           <p className="leading-relaxed text-gray-700">
             Visitors can enjoy quiet stretches of sand, explore unique
             lahar-formed terrain, trek to breathtaking viewpoints, and immerse
@@ -386,6 +386,7 @@ export default function Tourism() {
         {/* Map */}
         <div className="mt-16">
           <SectionHeading
+            level={1}
             kicker="Map"
             title="Botolan on the map"
             description="Key locations in Botolan. More points (resorts, trailheads, barangay halls) will be added over time."
@@ -418,7 +419,7 @@ export default function Tourism() {
         </div>
 
         {/* Provenance */}
-        <p className="mt-10 flex items-center gap-2 text-sm text-gray-400">
+        <p className="mt-10 flex items-center gap-2 text-sm text-gray-500">
           <Leaf className="h-4 w-4" aria-hidden="true" />
           Places compiled from the{' '}
           <a

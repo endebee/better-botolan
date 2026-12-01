@@ -107,6 +107,7 @@ const Government: React.FC = () => {
         {category === 'departments' && (
           <div className="mb-12">
             <SectionHeading
+              level={1}
               kicker="Our Officials"
               title="Who represents Botolan"
               description="The elected officials serving Botolan, from the province to the municipality (2025–2028 term)."

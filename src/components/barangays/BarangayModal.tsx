@@ -64,7 +64,7 @@ export default function BarangayModal({
 
       <div className="bb-bgy-panel relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
         {/* Gradient header */}
-        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-sky-600 p-6 text-white">
+        <div className="relative shrink-0 overflow-hidden bg-primary-700 p-6 text-white">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-white/10"
@@ -122,7 +122,7 @@ export default function BarangayModal({
           {/* Captain */}
           {captain ? (
             <div className="flex items-center gap-4 rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-sky-600 font-display text-lg font-bold text-white shadow-sm">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-700 font-display text-lg font-bold text-white shadow-sm">
                 {personInitials(captain)}
               </span>
               <div className="min-w-0">
@@ -133,7 +133,7 @@ export default function BarangayModal({
                 <p className="font-display text-lg font-semibold text-gray-900">
                   {captain}
                 </p>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-500">
                   As of {PUNONG_BARANGAYS_ASOF}
                 </p>
               </div>
@@ -181,7 +181,7 @@ export default function BarangayModal({
           {/* History */}
           {hasHistory ? (
             <div className="mt-4">
-              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400">
+              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 History
               </p>
@@ -190,7 +190,7 @@ export default function BarangayModal({
               </p>
             </div>
           ) : (
-            <p className="mt-4 text-sm text-gray-400">
+            <p className="mt-4 text-sm text-gray-500">
               No recorded history yet — contributions are welcome.
             </p>
           )}

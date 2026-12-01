@@ -1,11 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
+/*
+ * BetterGov.ph typography (official brand guidelines · "04 Typography")
+ *   Figtree       — display: titles, headings, figures (SemiBold & Bold only)
+ *   Inter         — body & interface: copy, forms, navigation, answers
+ *   JetBrains Mono — labels & metadata only, never sentences
+ */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
+  /* Body & interface */
   --font-kapwa-sans:
     'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     sans-serif;
+  /* Labels & metadata */
   --font-kapwa-mono:
-    'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Display — titles, headings, figures */
+  --font-kapwa-display:
+    'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
 }
 
 body {

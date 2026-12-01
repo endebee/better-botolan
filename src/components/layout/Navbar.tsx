@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
   BarChart3,
@@ -18,6 +18,7 @@ import {
   Search,
   ScrollText,
   ShieldAlert,
+  ShieldCheck,
 } from 'lucide-react';
 import { serviceCategories } from '../../data/yamlLoader';
 import { isSearchEnabled } from '../../lib/clientSearch';
@@ -147,6 +148,12 @@ const NAV: NavGroup[] = [
         icon: Coins,
       },
       {
+        label: 'Audited Finances',
+        href: '/audited-finances',
+        description: 'COA audit reports',
+        icon: ShieldCheck,
+      },
+      {
         label: 'Transparency Portal',
         href: '/transparency',
         description: 'Open data hub',
@@ -199,13 +206,25 @@ export default function Navbar() {
     setOpenGroup(null);
   };
 
+  // Close the mobile menu / open group on Escape (keyboard dismissal).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        setOpenGroup(null);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
     <>
       <EmergencyBar />
       <UtilityBar />
 
       <nav
-        className="bg-white shadow-sm sticky top-0 z-50"
+        className="bg-white border-b border-gray-200 sticky top-0 z-50"
         aria-label="Main navigation"
       >
         <div className="container mx-auto px-4">
@@ -241,6 +260,9 @@ export default function Navbar() {
                     {group.href ? (
                       <Link
                         to={group.href}
+                        aria-current={
+                          linkActive(group.href) ? 'page' : undefined
+                        }
                         className={cn(
                           'flex items-center gap-1 rounded-lg px-3 py-2 font-medium transition-colors',
                           groupActive(group)
@@ -282,7 +304,7 @@ export default function Navbar() {
                     >
                       <div
                         className={cn(
-                          'grid gap-0.5 rounded-xl bg-white p-2 shadow-lg ring-1 ring-black/5',
+                          'grid gap-0.5 bg-white p-2 border border-gray-200',
                           group.columns === 2
                             ? 'w-[33rem] grid-cols-2'
                             : 'w-72 grid-cols-1'
@@ -298,6 +320,9 @@ export default function Navbar() {
                   <Link
                     key={group.label}
                     to={group.href ?? '/'}
+                    aria-current={
+                      linkActive(group.href ?? '/') ? 'page' : undefined
+                    }
                     className={cn(
                       'rounded-lg px-3 py-2 font-medium transition-colors',
                       linkActive(group.href ?? '/')

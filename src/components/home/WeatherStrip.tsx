@@ -13,7 +13,7 @@ export default function WeatherStrip() {
   return (
     <section aria-labelledby="weather-heading" className="bg-white">
       <div className="container mx-auto px-4 py-6">
-        <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-gradient-to-r from-primary-50 to-white p-5 shadow-[var(--bb-shadow-card)] md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-primary-50 p-5 shadow-[var(--bb-shadow-card)] md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             {data ? (
               <>
@@ -74,7 +74,7 @@ export default function WeatherStrip() {
           </div>
         </div>
         {data && (
-          <p className="mt-2 text-center text-xs text-gray-400">
+          <p className="mt-2 text-center text-xs text-gray-500">
             Live conditions from Open-Meteo. For official storm and volcano
             warnings, always follow PAGASA and PHIVOLCS.
           </p>

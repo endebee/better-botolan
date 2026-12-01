@@ -117,7 +117,7 @@ export default function LocalProjectsTracker() {
           <div className="mt-1 text-2xl font-bold text-gray-900">
             {formatPesoCompact(constructionProgram2025)}
           </div>
-          <div className="mt-0.5 text-xs text-gray-400">
+          <div className="mt-0.5 text-xs text-gray-500">
             4 construction projects
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function LocalProjectsTracker() {
           <div className="mt-1 text-2xl font-bold text-gray-900">
             {formatPesoCompact(localProjectsTotal)}
           </div>
-          <div className="mt-0.5 text-xs text-gray-400">
+          <div className="mt-0.5 text-xs text-gray-500">
             incl. land acquisition
           </div>
         </div>
@@ -265,7 +265,7 @@ export default function LocalProjectsTracker() {
               </dl>
 
               {!p.statusConfirmed && (
-                <p className="mt-3 text-xs text-gray-400">
+                <p className="mt-3 text-xs text-gray-500">
                   Physical &amp; financial progress to be updated as the LGU
                   publishes it.
                 </p>

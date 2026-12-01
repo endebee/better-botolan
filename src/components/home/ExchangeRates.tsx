@@ -173,7 +173,7 @@ export default function ExchangeRates() {
               id="fx-heading"
               className="font-display text-2xl font-bold text-gray-900 md:text-4xl"
             >
-              Exchange Rates(Peso)
+              Peso exchange rates
             </h2>
             <p className="mt-2 max-w-xl text-gray-600">
               For OFW families — type an amount to see what it&rsquo;s worth in
@@ -222,7 +222,7 @@ export default function ExchangeRates() {
         ) : (
           <div className="mt-6 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
             {/* Featured + converter */}
-            <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-primary-700 via-primary-800 to-blue-900 p-6 text-white shadow-[var(--bb-shadow-lift,0_20px_40px_rgba(2,6,23,.25))] sm:p-7">
+            <div className="overflow-hidden rounded-3xl bg-primary-800 p-6 text-white shadow-[var(--bb-shadow-lift,0_20px_40px_rgba(2,6,23,.25))] sm:p-7">
               <div className="flex items-center gap-3">
                 <Flag code={selected} className="h-7 w-10" />
                 <div className="min-w-0">
@@ -350,7 +350,7 @@ export default function ExchangeRates() {
           </div>
         )}
 
-        <p className="mt-4 text-xs text-gray-400">
+        <p className="mt-4 text-xs text-gray-500">
           Indicative rates from ExchangeRate-API (open.er-api.com); 30-day trend
           from the European Central Bank via Frankfurter (pegged Gulf currencies
           derived from the USD). For remittances, always confirm the exact rate

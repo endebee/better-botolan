@@ -1,0 +1,38 @@
+# Civil Registration — Municipal Civil Registrar's Office
+# Services transcribed from the office's official Citizen's Charter.
+
+title: "Municipal Civil Registrar's Office services"
+description: "Official civil-registry services — birth, marriage and death records, PSA copies, marriage licenses and corrections. Each guide shows the exact requirements, fees, and processing times."
+
+pages:
+  - name: 'Register a birth'
+    slug: 'register-a-birth'
+    description: 'Register a newborn (or a delayed birth) and get the certificate of live birth.'
+
+  - name: 'Register a death'
+    slug: 'register-a-death'
+    description: 'Register a death and process the certificate of death, timely or delayed.'
+
+  - name: 'Register a marriage'
+    slug: 'register-a-marriage'
+    description: 'Register a certificate of marriage, for timely or delayed registration.'
+
+  - name: 'Apply for a marriage license'
+    slug: 'apply-for-a-marriage-license'
+    description: 'Secure a marriage license before the wedding, with the 10-day posting period.'
+
+  - name: 'Request a certified copy or certification'
+    slug: 'request-a-certified-copy'
+    description: 'Get a certified photocopy, true copy, or certification of a civil registry record.'
+
+  - name: 'Request a PSA (SECPA) copy or CENOMAR'
+    slug: 'request-a-psa-secpa-copy'
+    description: 'Request a security-paper copy of a birth, marriage, or death record, or a CENOMAR.'
+
+  - name: 'Correct a clerical error or change a first name'
+    slug: 'correct-a-record-or-change-first-name'
+    description: 'File a petition under RA 9048 / RA 10172 to fix a clerical error or change a first name.'
+
+  - name: 'Annotate a record by court order'
+    slug: 'annotate-a-record-by-court-order'
+    description: 'Have a civil registry document annotated based on a court decision.'

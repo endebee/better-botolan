@@ -247,7 +247,7 @@ export default function SearchModal({
       />
 
       <div className="bb-search-panel relative flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-blue-200/70">
-        <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500" />
+        <div className="h-1 w-full bg-primary-700" />
 
         {/* Input */}
         <div className="flex items-center gap-3 border-b border-blue-100 px-4 py-3">
@@ -262,7 +262,7 @@ export default function SearchModal({
             onChange={e => updateQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder="Search services, barangays, offices, guides…"
-            className="w-full bg-transparent py-1 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="w-full bg-transparent py-1 text-base text-gray-900 placeholder:text-gray-500 focus:outline-none"
             aria-label="Search the portal"
             aria-controls="bb-search-results"
           />
@@ -271,7 +271,7 @@ export default function SearchModal({
               type="button"
               onClick={() => updateQuery('')}
               aria-label="Clear"
-              className="shrink-0 rounded-md px-2 py-0.5 text-xs font-medium text-gray-400 hover:bg-blue-50 hover:text-blue-600"
+              className="shrink-0 rounded-md px-2 py-0.5 text-xs font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600"
             >
               Clear
             </button>
@@ -280,7 +280,7 @@ export default function SearchModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="shrink-0 rounded-md p-1.5 text-gray-400 hover:bg-blue-50 hover:text-blue-600"
+            className="shrink-0 rounded-md p-1.5 text-gray-500 hover:bg-blue-50 hover:text-blue-600"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -298,14 +298,14 @@ export default function SearchModal({
               {recent.length > 0 && (
                 <div className="mb-5">
                   <div className="mb-2 flex items-center justify-between px-1">
-                    <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       Recent
                     </p>
                     <button
                       type="button"
                       onClick={clearRecent}
-                      className="text-xs text-gray-400 hover:text-blue-600"
+                      className="text-xs text-gray-500 hover:text-blue-600"
                     >
                       Clear
                     </button>
@@ -319,7 +319,7 @@ export default function SearchModal({
                         className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm text-gray-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                       >
                         <Clock
-                          className="h-3.5 w-3.5 text-gray-400"
+                          className="h-3.5 w-3.5 text-gray-500"
                           aria-hidden="true"
                         />
                         {r}
@@ -346,7 +346,7 @@ export default function SearchModal({
                 ))}
               </div>
 
-              <p className="mb-2 flex items-center gap-1.5 px-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
+              <p className="mb-2 flex items-center gap-1.5 px-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Jump to
               </p>
@@ -370,7 +370,7 @@ export default function SearchModal({
                 })}
               </div>
 
-              <p className="mt-5 px-1 text-xs text-gray-400">
+              <p className="mt-5 px-1 text-xs text-gray-500">
                 Searching across {searchIndexSize} services, barangays, and
                 pages.
               </p>
@@ -380,7 +380,7 @@ export default function SearchModal({
           {/* No results */}
           {trimmed && ordered.length === 0 && (
             <div className="px-3 py-10 text-center">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-500">
                 <SearchIcon className="h-6 w-6" aria-hidden="true" />
               </div>
               <p className="text-gray-600">
@@ -389,7 +389,7 @@ export default function SearchModal({
                   &ldquo;{trimmed}&rdquo;
                 </span>
               </p>
-              <p className="mt-1 text-sm text-gray-400">
+              <p className="mt-1 text-sm text-gray-500">
                 Try a different word, or use a popular search:
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -410,12 +410,12 @@ export default function SearchModal({
           {/* Grouped results */}
           {trimmed && ordered.length > 0 && (
             <div>
-              <p className="px-3 py-1.5 text-xs text-gray-400">
+              <p className="px-3 py-1.5 text-xs text-gray-500">
                 {ordered.length} result{ordered.length !== 1 ? 's' : ''}
               </p>
               {groups.map(group => (
                 <div key={group.kind} className="mb-1">
-                  <p className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                  <p className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-500">
                     {group.label}{' '}
                     <span className="font-normal text-gray-300">
                       ({group.items.length})

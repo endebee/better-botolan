@@ -152,7 +152,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6">
-          <p className="text-sm text-gray-400">{t('footer.copyright')}</p>
+          <p className="text-sm text-gray-500">{t('footer.copyright')}</p>
         </div>
       </div>
     </footer>

@@ -162,7 +162,7 @@ function DonutPanel({
         <div className="relative shrink-0">
           <Donut items={items} />
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-xs text-gray-400">Total</span>
+            <span className="text-xs text-gray-500">Total</span>
             <span className="font-display text-xl font-bold text-gray-900">
               {formatPesoShort(total)}
             </span>
@@ -238,6 +238,7 @@ export default function Budget() {
           ]}
         />
         <SectionHeading
+          level={1}
           kicker="Transparency"
           title="Where the money goes"
           description="A plain-language look at how Botolan raises and spends public money — so residents, students and researchers can study it clearly."
@@ -482,7 +483,7 @@ export default function Budget() {
               </div>
 
               {/* Provenance */}
-              <p className="mt-6 flex items-start gap-2 text-xs text-gray-400">
+              <p className="mt-6 flex items-start gap-2 text-xs text-gray-500">
                 <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 Source: BLGF Statement of Receipts &amp; Expenditures,{' '}
                 {SRE_CURRENT.periodLabel} ({SRE_CURRENT.status}), extracted{' '}

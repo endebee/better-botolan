@@ -85,6 +85,7 @@ export default function About() {
         {/* HISTORY TIMELINE */}
         <FadeIn>
           <SectionHeading
+            level={1}
             kicker="History"
             title="From a seeded banana to a town reborn"
             description="A short history of Botolan, drawn from public sources. Each moment shaped the municipality you see today."

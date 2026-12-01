@@ -26,6 +26,7 @@ import Search from './pages/Search';
 import Projects from './pages/Projects';
 import Transparency from './pages/Transparency';
 import FullDisclosure from './pages/FullDisclosure';
+import AuditedFinances from './pages/AuditedFinances';
 import CitizensCharter from './pages/CitizensCharter';
 import Directory from './pages/Directory';
 import { isSearchEnabled } from './lib/clientSearch';
@@ -39,51 +40,66 @@ function App() {
         <NuqsAdapter>
           <SearchModalProvider>
             <div className="min-h-screen flex flex-col">
+              <a href="#main-content" className="skip-link">
+                Skip to main content
+              </a>
               <PwaManager />
               <DisclaimerModal />
               <Navbar />
               <ScrollToTop />
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/services/:category" element={<Services />} />
-                <Route path="/services" element={<Services />} />
-                <Route
-                  path="/services/:category/:documentSlug"
-                  element={<Document categoryType="service" />}
-                />
-                <Route path="/government/:category" element={<Government />} />
-                <Route path="/government" element={<Government />} />
-                <Route path="/citizens-charter" element={<CitizensCharter />} />
-                <Route path="/directory" element={<Directory />} />
-                <Route
-                  path="/government/:category/:documentSlug"
-                  element={<Document categoryType="government" />}
-                />
-                {isSearchEnabled && (
-                  <Route path="/search" element={<Search />} />
-                )}
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/transparency" element={<Transparency />} />
-                <Route path="/full-disclosure" element={<FullDisclosure />} />
-                <Route path="/tourism" element={<Tourism />} />
-                <Route path="/statistics" element={<Statistics />} />
-                <Route path="/events" element={<Events />} />
-                <Route path="/news" element={<News />} />
-                <Route path="/preparedness" element={<Preparedness />} />
-                <Route path="/feedback" element={<Feedback />} />
-                <Route path="/budget" element={<Budget />} />
-                <Route path="/barangays" element={<Barangays />} />
-                <Route path="/barangays/:slug" element={<BarangayDetail />} />
-                <Route path="/hotlines" element={<Hotlines />} />
-                <Route path="/schools" element={<Schools />} />
-                <Route path="/about" element={<About />} />
-                <Route
-                  path="/contact"
-                  element={<StaticPage key="contact" slug="contact" />}
-                />
-                <Route path="/:lang/:documentSlug" element={<Document />} />
-                <Route path="/:documentSlug" element={<Document />} />
-              </Routes>
+              <main id="main-content" tabIndex={-1}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/services/:category" element={<Services />} />
+                  <Route path="/services" element={<Services />} />
+                  <Route
+                    path="/services/:category/:documentSlug"
+                    element={<Document categoryType="service" />}
+                  />
+                  <Route
+                    path="/government/:category"
+                    element={<Government />}
+                  />
+                  <Route path="/government" element={<Government />} />
+                  <Route
+                    path="/citizens-charter"
+                    element={<CitizensCharter />}
+                  />
+                  <Route path="/directory" element={<Directory />} />
+                  <Route
+                    path="/government/:category/:documentSlug"
+                    element={<Document categoryType="government" />}
+                  />
+                  {isSearchEnabled && (
+                    <Route path="/search" element={<Search />} />
+                  )}
+                  <Route path="/projects" element={<Projects />} />
+                  <Route path="/transparency" element={<Transparency />} />
+                  <Route path="/full-disclosure" element={<FullDisclosure />} />
+                  <Route
+                    path="/audited-finances"
+                    element={<AuditedFinances />}
+                  />
+                  <Route path="/tourism" element={<Tourism />} />
+                  <Route path="/statistics" element={<Statistics />} />
+                  <Route path="/events" element={<Events />} />
+                  <Route path="/news" element={<News />} />
+                  <Route path="/preparedness" element={<Preparedness />} />
+                  <Route path="/feedback" element={<Feedback />} />
+                  <Route path="/budget" element={<Budget />} />
+                  <Route path="/barangays" element={<Barangays />} />
+                  <Route path="/barangays/:slug" element={<BarangayDetail />} />
+                  <Route path="/hotlines" element={<Hotlines />} />
+                  <Route path="/schools" element={<Schools />} />
+                  <Route path="/about" element={<About />} />
+                  <Route
+                    path="/contact"
+                    element={<StaticPage key="contact" slug="contact" />}
+                  />
+                  <Route path="/:lang/:documentSlug" element={<Document />} />
+                  <Route path="/:documentSlug" element={<Document />} />
+                </Routes>
+              </main>
               <Footer />
             </div>
           </SearchModalProvider>

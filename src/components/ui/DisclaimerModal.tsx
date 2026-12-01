@@ -58,7 +58,7 @@ export default function DisclaimerModal() {
         className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
         style={{ animation: 'bb-pop 0.28s cubic-bezier(0.16,1,0.3,1)' }}
       >
-        <div className="relative bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-5 text-white">
+        <div className="relative bg-primary-800 px-6 py-5 text-white">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
               <ShieldCheck className="h-6 w-6" aria-hidden="true" />

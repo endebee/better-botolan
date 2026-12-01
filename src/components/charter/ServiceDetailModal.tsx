@@ -67,7 +67,7 @@ export default function ServiceDetailModal({
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-primary-700 to-blue-900 p-6 text-white">
+        <div className="relative shrink-0 overflow-hidden bg-primary-800 p-6 text-white">
           <button
             type="button"
             onClick={onClose}
@@ -246,7 +246,7 @@ export default function ServiceDetailModal({
             </div>
           )}
 
-          <p className="mt-5 text-xs text-gray-400">
+          <p className="mt-5 text-xs text-gray-500">
             {service.legalBasis && <>Legal basis: {service.legalBasis}. </>}
             {office?.source && <>Source: {office.source}.</>}
           </p>

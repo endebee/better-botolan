@@ -6,6 +6,7 @@ import {
   FileText,
   Megaphone,
   ScrollText,
+  ShieldCheck,
 } from 'lucide-react';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
@@ -42,6 +43,28 @@ export default function Transparency() {
         </Text>
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {/* Audited finances: COA Annual Audit Reports (real, independent data) */}
+          <article className="border border-gray-200 border-t-4 border-t-primary-600 bg-white p-6">
+            <span className="mb-4 inline-flex h-12 w-12 items-center justify-center bg-primary-50 text-primary-700">
+              <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <h2 className="text-lg font-semibold text-gray-900">
+              Audited finances
+            </h2>
+            <p className="mt-2 text-sm text-gray-700">
+              Six years of independently audited income, spending and assets
+              (2020–2025), with the Commission on Audit's opinion and findings
+              for each year.
+            </p>
+            <Link
+              to="/audited-finances"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700"
+            >
+              View audited finances
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+
           {/* Budget: live, links to our Projects page */}
           <article className="rounded-xl border border-gray-200 border-t-4 border-t-primary-600 bg-white p-6">
             <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary-50 text-primary-700">

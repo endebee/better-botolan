@@ -69,4 +69,10 @@ categories:
     slug: 'real-property'
     description: "Tax declarations, property assessments, tax clearances, and property verification — handled by the Municipal Assessor's Office."
     icon: 'ScrollText'
+
+  # Civil Registration (Municipal Civil Registrar's Office)
+  - category: 'Civil Registration'
+    slug: 'civil-registration'
+    description: "Birth, marriage, and death records, PSA copies, marriage licenses, and corrections — handled by the Municipal Civil Registrar's Office."
+    icon: 'FileText'
   

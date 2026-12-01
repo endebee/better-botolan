@@ -78,9 +78,15 @@ export const charterOffices: CharterOffice[] = [
       'Contact us at botolan.assessor@gmail.com or 0928-372-9739.',
     ],
   },
+  {
+    name: "Municipal Civil Registrar's Office",
+    source:
+      "Municipal Civil Registry Office Citizen's Charter, Municipality of Botolan",
+  },
 ];
 
 const ASSESSOR = "Municipal Assessor's Office";
+const MCR = "Municipal Civil Registrar's Office";
 
 /** The 8 official services of the Municipal Assessor's Office (verbatim). */
 export const assessorServices: CharterService[] = [
@@ -538,6 +544,537 @@ export const assessorServices: CharterService[] = [
     totalTime: '30 minutes',
     fee: '₱200.00',
     processingTime: '30 minutes',
+  },
+];
+
+/** The 8 official services of the Municipal Civil Registrar's Office (verbatim). */
+export const mcrServices: CharterService[] = [
+  {
+    service: 'Application for Marriage License',
+    office: MCR,
+    note: 'Highly Technical',
+    official: true,
+    legalBasis: 'Family Code of the Philippines; RA 11032',
+    requirements: [
+      {
+        text: 'Inquire at the office for the checklist of requirements',
+        source: 'MCR Office',
+      },
+    ],
+    steps: [
+      {
+        clientStep: 'Inquire and ask for the requirements.',
+        agencyAction: 'Give the checklist and explain the requirements.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['MCR Staff'],
+      },
+      {
+        clientStep: 'Present the requirements.',
+        agencyAction: 'Verify and check the completeness of the requirements.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Ruby S. Discartin'],
+      },
+      {
+        clientStep: 'Fill out the Application for Marriage License.',
+        agencyAction: 'Give the Application Form for Marriage License.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Ruby S. Discartin'],
+      },
+      {
+        clientStep: 'Sign the application for Marriage License.',
+        agencyAction: 'Register the Application for Marriage License.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Ruby S. Discartin'],
+      },
+      {
+        clientStep: "Pay the required fee at the Treasurer's Office.",
+        agencyAction: 'Give the Order of Payment.',
+        fee: '₱1,120.00',
+        time: '5 minutes',
+        responsible: ['Collection Clerk'],
+      },
+      {
+        clientStep: 'Present the Official Receipt.',
+        agencyAction:
+          'The MCR signs the application and writes the OR number, posts the notice on the Bulletin Board (or mails it if a party is a non-resident), and advises the couple to return after the 10-day posting period.',
+        fee: 'None',
+        time: '20 minutes + 10 calendar days',
+        responsible: ['MCR', 'Ruby S. Discartin', 'Clevelyn D. Deliquiña'],
+      },
+      {
+        clientStep: 'On the scheduled date, present a valid ID.',
+        agencyAction: 'The MCR signs the Marriage License.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Clevelyn D. Deliquiña'],
+      },
+      {
+        clientStep: 'Sign the logbook and receive the Marriage License.',
+        agencyAction:
+          'Log the document for release and issue the Marriage License.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Ruby S. Discartin'],
+      },
+    ],
+    totalFee: '₱1,120.00',
+    totalTime: '10 days and 60 minutes',
+    fee: '₱1,120.00',
+    processingTime: '10 days and 60 minutes',
+  },
+  {
+    service: 'Certified Copies & Certifications of Civil Registry Documents',
+    office: MCR,
+    note: 'Highly Technical',
+    official: true,
+    legalBasis: 'Act No. 3753 (Civil Registry Law); RA 11032',
+    requirements: [
+      { text: 'Request Form / Application Form', source: 'MCR Office' },
+      {
+        text: 'Valid Identification Card (original or photocopy)',
+        source: 'Applicant / Client',
+      },
+      {
+        text: 'Authorization and valid IDs of the document owner and of the authorized person (if not the owner)',
+        source: 'Authorized Client',
+      },
+    ],
+    steps: [
+      {
+        clientStep: 'Fill out the Request / Application Form.',
+        agencyAction: 'Give the Request / Application Form to the client.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Michaela S. Dagsaan'],
+      },
+      {
+        clientStep:
+          'Submit the form and present a valid ID (or authorization letter if a representative).',
+        agencyAction:
+          'Receive and check the form; verify, search, and prepare the document; then sign it.',
+        fee: 'None',
+        time: '20 minutes',
+        responsible: [
+          'Michaela S. Dagsaan',
+          'Virginia V. Guevarra',
+          'Clevelyn D. Deliquiña',
+        ],
+      },
+      {
+        clientStep: "Pay the fee at the Treasurer's Office.",
+        agencyAction: 'Give the Order of Payment.',
+        fee: '₱80.00 per copy',
+        time: '5 minutes',
+        responsible: ['Collection Clerk'],
+      },
+      {
+        clientStep: 'Present the Official Receipt.',
+        agencyAction: 'The MCR signs the document and writes the OR number.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Clevelyn D. Deliquiña'],
+      },
+      {
+        clientStep: 'Sign the logbook and receive the document.',
+        agencyAction: 'Log the document for release and issue it.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Rosally G. Bagsic'],
+      },
+    ],
+    totalFee: '₱80.00 / copy',
+    totalTime: '40 minutes',
+    fee: '₱80.00 / copy',
+    processingTime: '40 minutes',
+  },
+  {
+    service:
+      'Correct a Clerical Error or Change a First Name (RA 9048 / RA 10172)',
+    office: MCR,
+    note: 'Highly Technical · covers correction of clerical/typographical errors, change of first name, and correction of the month/day of birth or sex',
+    official: true,
+    legalBasis: 'RA 9048; RA 10172; RA 11032',
+    requirements: [
+      {
+        text: 'Inquire at the office for the checklist of requirements',
+        source: 'MCR Office',
+      },
+    ],
+    steps: [
+      {
+        clientStep: 'Inquire and ask for the requirements.',
+        agencyAction: 'Give the checklist and explain the requirements.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['MCR Staff'],
+      },
+      {
+        clientStep: 'File the petition and present a valid ID.',
+        agencyAction:
+          'Receive the petition and check completeness; verify the valid ID.',
+        fee: 'None',
+        time: '15 minutes',
+        responsible: ['Clevelyn D. Deliquiña', 'Rhica Marie Q. Ballesil'],
+      },
+      {
+        clientStep: "Pay the required fee at the Treasurer's Office.",
+        agencyAction: 'Give the Order of Payment.',
+        fee: 'Clerical error (RA 9048): ₱1,000 · Correction under RA 10172: ₱3,000 · Change of First Name: ₱3,000',
+        time: '5 minutes',
+        responsible: ['Rhica Marie Q. Ballesil'],
+      },
+      {
+        clientStep: 'Present the Official Receipt.',
+        agencyAction: 'Prepare the petition and other supporting documents.',
+        fee: 'None',
+        time: '30 minutes',
+        responsible: ['Clevelyn D. Deliquiña'],
+      },
+      {
+        clientStep: 'Sign the petition request.',
+        agencyAction:
+          'Advise the petitioner to wait for the affirmation of the Civil Registrar General, Philippine Statistics Authority (Quezon City).',
+        fee: 'None',
+        time: '3–4 months',
+        responsible: ['Civil Registrar General, PSA (Quezon City)'],
+      },
+    ],
+    totalFee: '₱1,000–₱3,000',
+    totalTime: 'Within 3–4 months and 50 minutes',
+    fee: '₱1,000–₱3,000',
+    processingTime: 'Within 3–4 months',
+  },
+  {
+    service: 'Register a Birth (Certificate of Birth)',
+    office: MCR,
+    note: 'Simple · timely and delayed registration',
+    official: true,
+    legalBasis: 'Act No. 3753 (Civil Registry Law); RA 11032',
+    requirements: [
+      {
+        text: 'Inquire at the office for the checklist of requirements',
+        source: 'MCR Office',
+      },
+      {
+        text: 'Valid ID of the parents (original or photocopy)',
+        source: 'From the parents',
+      },
+      {
+        text: "Affidavit to Use the Surname of the Father (AUSF), by the mother or the child (if 7 years old) with the mother's attestation",
+        source: 'MCR Office',
+      },
+      {
+        text: '(Delayed) Affidavit for delayed registration',
+        source: 'From the Lawyer / MCR',
+      },
+      { text: '(Delayed) Baptismal Certificate', source: 'From the church' },
+      {
+        text: '(Delayed) Any available document showing the date and place of birth',
+        source: 'From the client',
+      },
+    ],
+    steps: [
+      {
+        clientStep:
+          'Present the document for registration and the supporting documents.',
+        agencyAction:
+          'Examine the documents for timeliness and completeness; inform the ₱100 AUSF fee and ₱100 Registration of Legal Instrument fee where applicable.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Clevelyn D. Deliquiña', 'Virginia V. Guevarra'],
+      },
+      {
+        clientStep: 'Sign the documents.',
+        agencyAction: 'Receive and register the document.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Virginia V. Guevarra'],
+      },
+      {
+        clientStep: "Pay the fees at the Treasurer's Office.",
+        agencyAction: 'Give the Order of Payment.',
+        fee: '₱200.00',
+        time: '5 minutes',
+        responsible: ['Collection Clerk'],
+      },
+      {
+        clientStep: 'Present the Official Receipt.',
+        agencyAction: 'The MCR signs the document and writes the OR number.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Clevelyn D. Deliquiña'],
+      },
+      {
+        clientStep: 'Sign the logbook and receive the document.',
+        agencyAction: 'Log the document for release and issue it.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Virginia V. Guevarra'],
+      },
+    ],
+    totalFee: '₱200.00',
+    totalTime: '30 minutes',
+    fee: '₱200.00',
+    processingTime: '30 minutes',
+  },
+  {
+    service: 'Register a Death (Certificate of Death)',
+    office: MCR,
+    note: 'Simple · timely and delayed registration',
+    official: true,
+    legalBasis: 'Act No. 3753 (Civil Registry Law); RA 11032',
+    requirements: [
+      {
+        text: 'Municipal Form No. 130 (Certificate of Death)',
+        source: 'MCR Office',
+      },
+      {
+        text: 'Valid ID of the informant (original or photocopy)',
+        source: 'From the client',
+      },
+      {
+        text: '(Delayed) Affidavits for delayed registration (4 copies)',
+        source: 'From the client',
+      },
+    ],
+    steps: [
+      {
+        clientStep: 'Report the death.',
+        agencyAction: 'Examine the documents for timeliness and completeness.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Mark Lester V. Ponce'],
+      },
+      {
+        clientStep: 'Fill out the document.',
+        agencyAction: 'Receive and check the document.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Mark Lester V. Ponce'],
+      },
+      {
+        clientStep: 'Have the document processed.',
+        agencyAction:
+          'Return the document to be signed by the embalmer, the Municipal Health Office, or the attending physician; then register it.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Mark Lester V. Ponce'],
+      },
+      {
+        clientStep: "Pay the fees at the Treasurer's Office.",
+        agencyAction:
+          'Give the Order of Payment — Burial Fee ₱100; Cemetery Fee ₱3,000 (amount varies).',
+        fee: 'Burial ₱100 · Cemetery ₱3,000 (varies)',
+        time: '5 minutes',
+        responsible: ['Collection Clerk'],
+      },
+      {
+        clientStep: 'Present the Official Receipt.',
+        agencyAction: 'The MCR signs the document and writes the OR number.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Clevelyn D. Deliquiña'],
+      },
+      {
+        clientStep: 'Sign the logbook and receive the document.',
+        agencyAction: 'Log the document for release and issue it.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Rosally G. Bagsic'],
+      },
+    ],
+    totalFee: '₱100–₱3,000',
+    totalTime: '43 minutes',
+    fee: '₱100–₱3,000',
+    processingTime: '43 minutes',
+  },
+  {
+    service: 'Register a Marriage (Certificate of Marriage)',
+    office: MCR,
+    note: 'Simple · timely and delayed registration',
+    official: true,
+    legalBasis: 'Act No. 3753 (Civil Registry Law); RA 11032',
+    requirements: [
+      {
+        text: 'Municipal Form No. 90 (Certificate of Marriage, 4 copies)',
+        source: 'MCR Office',
+      },
+      {
+        text: '(Delayed) Affidavits for delayed registration (4 copies)',
+        source: 'From the client',
+      },
+      {
+        text: '(Delayed) Valid IDs of the couple / solemnizing officer who will register the document (original or photocopy)',
+        source: 'From the client / solemnizing officer',
+      },
+      {
+        text: '(Delayed) Certificate of Live Birth of children (if applicable)',
+        source: 'From the client',
+      },
+    ],
+    steps: [
+      {
+        clientStep:
+          'Present the document for registration and the supporting documents.',
+        agencyAction:
+          'Examine and register the document. For delayed registration, the MCR also signs and prepares the notice, which is posted for 10 calendar days.',
+        fee: 'None',
+        time: '25 minutes (+ 10 calendar days if delayed)',
+        responsible: ['Clevelyn D. Deliquiña', 'Virginia V. Guevarra'],
+      },
+      {
+        clientStep: 'Sign the logbook and receive the document.',
+        agencyAction: 'Log the document for release and issue it.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Virginia V. Guevarra'],
+      },
+    ],
+    totalFee: 'None',
+    totalTime: 'Timely: 25 mins · Delayed: 10 days',
+    fee: 'None',
+    processingTime: 'Timely: 25 minutes',
+  },
+  {
+    service: 'Annotate a Civil Registry Document (Court Order)',
+    office: MCR,
+    note: 'Simple · for annulment, nullity of marriage, adoption, or corrections not covered by RA 9048/10172',
+    official: true,
+    legalBasis: 'Court order / judicial decree; RA 11032',
+    requirements: [
+      { text: 'Document to be annotated (3 copies)', source: 'MCR Office' },
+      {
+        text: 'Certified photocopy / true copy of the Court Decision (3 copies)',
+        source: 'RTC where the court is located',
+      },
+      {
+        text: 'Certified photocopy of the Entry of Judgment / Finality (3 copies)',
+        source: 'RTC where the court is located',
+      },
+      {
+        text: 'Certificate of Authenticity (3 copies)',
+        source: 'MCRO where the court order was requested',
+      },
+      {
+        text: 'Certificate of Authenticity (3 copies)',
+        source: 'RTC where the court is located',
+      },
+      {
+        text: 'Identification Card (original or photocopy)',
+        source: 'From the client',
+      },
+    ],
+    steps: [
+      {
+        clientStep:
+          'Present the document to be annotated and the supporting documents.',
+        agencyAction:
+          'Receive, verify, and check the documents; start processing.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Clevelyn D. Deliquiña', 'Mark Lester V. Ponce'],
+      },
+      {
+        clientStep: "Pay the required fee at the Treasurer's Office.",
+        agencyAction: 'Give the Order of Payment.',
+        fee: '₱500.00',
+        time: '5 minutes',
+        responsible: ['Collection Clerk'],
+      },
+      {
+        clientStep: 'Present the Official Receipt.',
+        agencyAction:
+          'Receive the OR; annotate the document; the MCR signs it and writes the OR number.',
+        fee: 'None',
+        time: '23 minutes',
+        responsible: ['Mark Lester V. Ponce', 'Clevelyn D. Deliquiña'],
+      },
+      {
+        clientStep: 'Sign the logbook and receive the document.',
+        agencyAction: 'Log the document for release and issue it.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Mark Lester V. Ponce'],
+      },
+    ],
+    totalFee: '₱500.00',
+    totalTime: '43 minutes',
+    fee: '₱500.00',
+    processingTime: '43 minutes',
+  },
+  {
+    service: 'Request a PSA (SECPA) Copy or CENOMAR',
+    office: MCR,
+    note: 'Simple · security-paper copies from the Philippine Statistics Authority',
+    official: true,
+    legalBasis: 'Act No. 3753 (Civil Registry Law); RA 11032',
+    requirements: [
+      { text: 'Request Form / Application Form', source: 'MCR Office' },
+      {
+        text: 'Valid Identification Card (original or photocopy)',
+        source: 'Applicant / Client',
+      },
+      {
+        text: "Authorization and valid IDs of the document's owner and of the authorized person (if not the owner)",
+        source: 'Authorized Client',
+      },
+    ],
+    steps: [
+      {
+        clientStep: 'Fill out the Request / Application Form.',
+        agencyAction: 'Receive, verify, and check the documents.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Clarisse D. Calaguas'],
+      },
+      {
+        clientStep:
+          'Submit the form and present a valid ID (or authorization letter if a representative).',
+        agencyAction:
+          'Receive the form; check completeness; verify the valid ID or authorization.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Clarisse D. Calaguas'],
+      },
+      {
+        clientStep: "Pay the fee at the Treasurer's Office.",
+        agencyAction: 'Give the Order of Payment.',
+        fee: 'COLB / COM / COD: ₱200 per copy · CENOMAR: ₱255',
+        time: '5 minutes',
+        responsible: ['Collection Clerk'],
+      },
+      {
+        clientStep: 'Present the Official Receipt.',
+        agencyAction:
+          "The clerk writes the OR number and the batch number on the client's receipt.",
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Clerk'],
+      },
+      {
+        clientStep: 'Keep the receipt for claiming.',
+        agencyAction:
+          'Advise the client to wait for processing at the Philippine Statistics Authority (Quezon City).',
+        fee: 'None',
+        time: '1 month',
+        responsible: ['Philippine Statistics Authority (Quezon City)'],
+      },
+      {
+        clientStep: 'Sign the logbook and receive the document.',
+        agencyAction: 'Log the document for release and issue it.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Rosally G. Bagsic'],
+      },
+    ],
+    totalFee: '₱200–₱255',
+    totalTime: '1 month and 28 minutes',
+    fee: '₱200–₱255',
+    processingTime: '1 month and 28 minutes',
   },
 ];
 

@@ -341,7 +341,7 @@ export default function TourMode({
                   href={a.source.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-gray-400 underline hover:text-primary-700"
+                  className="inline-flex items-center gap-1 text-xs text-gray-500 underline hover:text-primary-700"
                 >
                   {a.source.label}
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />

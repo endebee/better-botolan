@@ -80,6 +80,7 @@ export default function News() {
 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
+            level={1}
             kicker="Updates"
             title="News & Announcements"
             description="Advisories, public notices, and updates from the Municipality of Botolan."
@@ -212,7 +213,7 @@ function NewsMeta({ item }: { item: Announcement }) {
           {item.category}
         </span>
       )}
-      <span className="flex items-center gap-1 text-gray-400">
+      <span className="flex items-center gap-1 text-gray-500">
         <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
         {fmt(item.date)}
       </span>
@@ -242,7 +243,7 @@ function NewsImage({
   return (
     <div
       className={cn(
-        'flex items-center justify-center bg-gradient-to-br from-primary-500 to-blue-700 text-white/70',
+        'flex items-center justify-center bg-primary-700 text-white/70',
         className
       )}
     >

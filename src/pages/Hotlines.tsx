@@ -27,6 +27,7 @@ export default function Hotlines() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Emergency"
           title={`${siteConfig.shortName} Emergency Hotlines`}
           description="Save these numbers now. In a life-threatening emergency, call 911 — one number for police, fire and medical response."
@@ -38,7 +39,7 @@ export default function Hotlines() {
 
         <a
           href={telHref('911')}
-          className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-primary-700 to-primary-900 p-6 text-white shadow-[var(--bb-shadow-lift)] transition hover:brightness-110"
+          className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-primary-800 p-6 text-white shadow-[var(--bb-shadow-lift)] transition hover:brightness-110"
         >
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/15">

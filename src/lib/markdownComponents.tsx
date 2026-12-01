@@ -309,7 +309,7 @@ export function createMarkdownComponents(theme: TypographyTheme) {
     }: {
       children?: ReactNode;
     } & HTMLAttributes<HTMLTableHeaderCellElement>) => (
-      <th className={theme.components.th} {...props}>
+      <th scope="col" className={theme.components.th} {...props}>
         {children}
       </th>
     ),

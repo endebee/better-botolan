@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { GraduationCap, School as SchoolIcon, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import Section from '../components/ui/Section';
+import SchoolLogo from '../components/schools/SchoolLogo';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import SEO from '../components/SEO';
@@ -63,6 +64,7 @@ export default function Schools() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Directory"
           title={`Schools in ${siteConfig.shortName}`}
           description={`${SCHOOLS_TOTAL} schools serve Botolan. Level is inferred from each school's name; verify with the DepEd Schools Division of Zambales.`}
@@ -91,7 +93,7 @@ export default function Schools() {
 
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-1 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3">
-            <Search className="h-4 w-4 text-gray-400" aria-hidden="true" />
+            <Search className="h-4 w-4 text-gray-500" aria-hidden="true" />
             <label htmlFor="school-search" className="sr-only">
               Search schools
             </label>
@@ -131,13 +133,7 @@ export default function Schools() {
                 key={s.name}
                 className="flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-[var(--bb-shadow-card)] transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[var(--bb-shadow-lift)]"
               >
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
-                  {s.sector === 'Public' ? (
-                    <SchoolIcon className="h-5 w-5" aria-hidden="true" />
-                  ) : (
-                    <GraduationCap className="h-5 w-5" aria-hidden="true" />
-                  )}
-                </span>
+                <SchoolLogo school={s} className="mt-0.5" />
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-gray-900">
                     {s.name}

@@ -9,7 +9,7 @@ export default function HelpCta() {
   return (
     <section
       aria-labelledby="help-heading"
-      className="bg-gradient-to-r from-primary-800 to-primary-600 text-white"
+      className="bg-primary-700 text-white"
     >
       <div className="container mx-auto grid gap-8 px-4 py-14 lg:grid-cols-2 lg:items-center">
         <div>

@@ -80,7 +80,7 @@ export default function BarangayDetail() {
         />
 
         {/* Header */}
-        <div className="mb-8 rounded-2xl border border-gray-200 bg-gradient-to-br from-primary-50 to-white p-6 sm:p-8">
+        <div className="mb-8 rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
           <div className="flex items-start gap-4">
             <BarangayLogo slug={barangay.slug} name={barangay.name} size={64} />
             <div>
@@ -105,7 +105,7 @@ export default function BarangayDetail() {
 
           {captain && (
             <div className="mt-6 flex items-center gap-4 rounded-xl border border-primary-100 bg-white/70 p-4">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-600 to-primary-800 font-display text-lg font-bold text-white shadow-sm">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-700 font-display text-lg font-bold text-white shadow-sm">
                 {personInitials(captain)}
               </span>
               <div className="min-w-0">
@@ -116,7 +116,7 @@ export default function BarangayDetail() {
                 <p className="font-display text-lg font-semibold text-gray-900">
                   {captain}
                 </p>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-500">
                   As of {PUNONG_BARANGAYS_ASOF}
                 </p>
               </div>
@@ -249,7 +249,7 @@ export default function BarangayDetail() {
           </Link>
         </div>
 
-        <p className="mt-6 text-xs text-gray-400">
+        <p className="mt-6 text-xs text-gray-500">
           Population figures:{' '}
           <a
             href={BARANGAY_SOURCE}

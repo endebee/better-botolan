@@ -49,13 +49,14 @@ export default function FullDisclosure() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Transparency"
           title="Full Disclosure Policy"
           description="Under the DILG's Full Disclosure Policy, every LGU publishes key budget, finance and procurement documents for the public."
         />
 
         {/* Intro / portal link */}
-        <div className="mb-10 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-gradient-to-br from-primary-50 to-white p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-10 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white">
               <ShieldCheck className="h-6 w-6" aria-hidden="true" />

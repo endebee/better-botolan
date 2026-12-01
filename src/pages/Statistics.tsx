@@ -252,6 +252,7 @@ export default function Statistics() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Data"
           title={`${siteConfig.shortName} at a glance`}
           description="Key figures for the municipality — who lives here, and what public money means per resident. From the Philippine Statistics Authority and BLGF."
@@ -340,7 +341,7 @@ export default function Statistics() {
                   <div key={b.slug}>
                     <div className="mb-1 flex items-center justify-between text-sm">
                       <span className="font-medium text-gray-700">
-                        <span className="mr-1 inline-block w-5 text-gray-400">
+                        <span className="mr-1 inline-block w-5 text-gray-500">
                           {i + 1}.
                         </span>
                         {b.name}
@@ -369,7 +370,7 @@ export default function Statistics() {
         </div>
 
         {/* Public money per resident */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-primary-200 bg-gradient-to-br from-primary-50 to-white p-6">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-primary-200 bg-gray-50 p-6">
           <div className="flex items-center gap-2">
             <Banknote className="h-5 w-5 text-primary-600" aria-hidden="true" />
             <h2 className="font-display text-xl font-bold text-gray-900">
@@ -410,7 +411,7 @@ export default function Statistics() {
                 <div className="mt-1 font-display text-2xl font-bold text-gray-900">
                   <CountUp value={s.value} format={n => PESO0.format(n)} />
                 </div>
-                <div className="mt-0.5 text-xs text-gray-400">{s.note}</div>
+                <div className="mt-0.5 text-xs text-gray-500">{s.note}</div>
               </div>
             ))}
           </div>

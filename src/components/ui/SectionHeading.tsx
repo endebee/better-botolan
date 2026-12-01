@@ -8,6 +8,8 @@ interface SectionHeadingProps {
   className?: string;
   /** Center the block (used on full-width bands). */
   center?: boolean;
+  /** Title heading level — 1 for a page's main title, 2 for a section. */
+  level?: 1 | 2 | 3;
 }
 
 /**
@@ -21,11 +23,12 @@ export function SectionHeading({
   description,
   className,
   center = false,
+  level = 2,
 }: SectionHeadingProps) {
   return (
     <div className={cn(center && 'text-center', 'mb-8', className)}>
       {kicker && <span className="bb-kicker">{kicker}</span>}
-      <Heading level={2} className={cn(kicker && 'mt-3', 'mb-0')}>
+      <Heading level={level} className={cn(kicker && 'mt-3', 'mb-0')}>
         {title}
       </Heading>
       {description && (

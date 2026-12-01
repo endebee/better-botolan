@@ -8,7 +8,7 @@ function LeaderPhoto({ leader }: { leader: Leader }) {
   const showImage = leader.photo && !failed;
 
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-2xl bg-gradient-to-br from-primary-700 to-primary-900">
+    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-2xl bg-primary-800">
       {showImage ? (
         <img
           src={`/leaders/${leader.photo}`}
@@ -73,7 +73,7 @@ function LeaderCard({ leader, index }: { leader: Leader; index: number }) {
             href={leader.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-flex items-center gap-1 text-xs text-gray-400 underline hover:text-primary-700"
+            className="mt-3 inline-flex items-center gap-1 text-xs text-gray-500 underline hover:text-primary-700"
           >
             Source
             <ExternalLink className="h-3 w-3" aria-hidden="true" />

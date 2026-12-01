@@ -26,7 +26,7 @@ export default function Search() {
       <h1 className="text-2xl font-bold text-gray-900 mb-6">Search</h1>
 
       <div className="relative mb-8">
-        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
         <input
           type="search"
           value={query}
@@ -38,7 +38,7 @@ export default function Search() {
       </div>
 
       {!trimmed && (
-        <div className="text-center py-12 text-gray-400 text-sm">
+        <div className="text-center py-12 text-gray-500 text-sm">
           Start typing to search across {searchIndexSize} services, barangays,
           and pages.
         </div>

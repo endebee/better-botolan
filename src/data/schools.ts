@@ -16,6 +16,20 @@ export interface School {
   level: SchoolLevel;
 }
 
+/**
+ * Stable slug for a school, used to match a logo file in
+ * src/assets/school-logos/<slug>.(png|jpg|webp|svg).
+ * e.g. "Loob-Bunga I Elementary School" -> "loob-bunga-i-elementary-school".
+ */
+export function schoolSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export const SCHOOLS_SOURCE =
   'https://www.teacherph.com/schools/zambales/botolan';
 

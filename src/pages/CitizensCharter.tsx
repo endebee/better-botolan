@@ -22,13 +22,18 @@ import {
   assessorServices,
   charterOffices,
   charterServices,
+  mcrServices,
   type CharterRequirement,
   type CharterService,
 } from '../data/charter';
 import { siteConfig } from '../config/site';
 import { cn } from '../lib/utils';
 
-const allServices: CharterService[] = [...assessorServices, ...charterServices];
+const allServices: CharterService[] = [
+  ...assessorServices,
+  ...mcrServices,
+  ...charterServices,
+];
 
 function reqText(r: string | CharterRequirement): string {
   return typeof r === 'string' ? r : r.text;
@@ -76,7 +81,7 @@ function ServiceCard({
         )}
       </div>
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-gray-400">
+      <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
         Requirements
       </p>
       <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-gray-700">
@@ -84,14 +89,14 @@ function ServiceCard({
           <li key={i}>{reqText(r)}</li>
         ))}
         {s.requirements.length > 3 && (
-          <li className="list-none text-xs text-gray-400">
+          <li className="list-none text-xs text-gray-500">
             + {s.requirements.length - 3} more
           </li>
         )}
       </ul>
 
       <div className="mt-4 flex items-center justify-between gap-2 border-t border-gray-100 pt-3">
-        <span className="text-xs text-gray-400">
+        <span className="text-xs text-gray-500">
           {s.legalBasis ? `Legal basis: ${s.legalBasis}` : ''}
         </span>
         <div className="flex items-center gap-3">
@@ -170,6 +175,7 @@ export default function CitizensCharter() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Services"
           title="Citizen's Charter"
           description="The frontline services of the municipality — what to bring, the fees, and how long each step takes. Tap an office to see its services. Under RA 11032, transactions are acted on within 3 working days (simple), 7 (complex) or 20 (highly technical)."
@@ -192,7 +198,7 @@ export default function CitizensCharter() {
 
         {/* search */}
         <div className="mb-8 flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3">
-          <Search className="h-4 w-4 text-gray-400" aria-hidden="true" />
+          <Search className="h-4 w-4 text-gray-500" aria-hidden="true" />
           <label htmlFor="charter-search" className="sr-only">
             Search services
           </label>
@@ -234,9 +240,7 @@ export default function CitizensCharter() {
                     aria-controls={panelId}
                     className={cn(
                       'flex w-full items-center gap-3 px-5 py-4 text-left transition-colors',
-                      isOpen
-                        ? 'bg-gradient-to-br from-primary-50/70 to-white'
-                        : 'bg-gradient-to-br from-gray-50 to-white hover:from-gray-100'
+                      isOpen ? 'bg-gray-50' : 'bg-gray-50 hover:from-gray-100'
                     )}
                   >
                     <div className="min-w-0 flex-1">
@@ -255,7 +259,7 @@ export default function CitizensCharter() {
                         )}
                       </div>
                     </div>
-                    <span className="hidden shrink-0 text-sm font-medium text-gray-400 sm:inline">
+                    <span className="hidden shrink-0 text-sm font-medium text-gray-500 sm:inline">
                       {services.length}{' '}
                       {services.length === 1 ? 'service' : 'services'}
                     </span>

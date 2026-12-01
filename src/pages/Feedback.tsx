@@ -195,6 +195,7 @@ export default function Feedback() {
           items={[{ label: 'Home', href: '/' }, { label: 'Feedback' }]}
         />
         <SectionHeading
+          level={1}
           kicker="We're listening"
           title="Feedback & Reports"
           description="Report a problem, ask a question, or share a suggestion. Your voice helps improve Botolan."
@@ -444,7 +445,7 @@ export default function Feedback() {
               </div>
             </div>
 
-            <p className="px-1 text-xs text-gray-400">
+            <p className="px-1 text-xs text-gray-500">
               Reports are reviewed by the Municipality of Botolan. Providing
               your email lets them follow up, but it is optional.
             </p>
@@ -467,7 +468,7 @@ export default function Feedback() {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30';
+  'w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30';
 const errorRing = 'border-red-400 focus:border-red-400 focus:ring-red-400/30';
 
 function Field({

@@ -100,7 +100,7 @@ const Services: React.FC = () => {
         <Breadcrumbs className="mb-8" />
 
         {/* Category header */}
-        <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-gray-200 bg-gradient-to-br from-primary-50 to-white p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:flex-row sm:items-center sm:p-8">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary-600 text-white shadow-[var(--bb-shadow-card)]">
             {Icon && <Icon className="h-8 w-8" />}
           </span>

@@ -26,7 +26,7 @@ export default function BarangayLogo({
 
   return (
     <span
-      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary-600 to-primary-900 text-white ring-1 ring-black/5"
+      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary-700 text-white ring-1 ring-black/5"
       style={{ width: size, height: size }}
     >
       {step < 2 ? (

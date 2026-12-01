@@ -6,85 +6,143 @@
 @import '@bettergov/kapwa/styles';
 
 @theme {
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-display: 'Fraunces', Georgia, serif;
+  /* BetterGov.ph display face — Figtree (SemiBold & Bold only) */
+  --font-serif: var(--font-kapwa-display);
+  --font-display: var(--font-kapwa-display);
 
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
+  /* ===================================================================
+     BetterGov.ph NATIONAL DESIGN GUIDELINES — editorial palette (ed-*)
+     Source: bettergov.ph/design/styles. The scales below map the portal's
+     existing token names onto the official ed-* roles; intermediate steps
+     are interpolated between the official anchor values (navy #0B4FD9 /
+     #0A44BD / #08286E, ink #0C1B33, rules #DBE3EF / #9FB2CC).
+     =================================================================== */
 
-  --color-secondary-50: #fdf6e7;
-  --color-secondary-100: #f9e9c2;
-  --color-secondary-200: #f2d488;
-  --color-secondary-300: #e9bc4e;
-  --color-secondary-400: #e0a500;
-  --color-secondary-500: #c68d00;
-  --color-secondary-600: #a37400;
-  --color-secondary-700: #7d5900;
-  --color-secondary-800: #573e00;
-  --color-secondary-900: #332500;
+  /* Primary — ed-navy (the single working blue: links, buttons, active) */
+  --color-primary-50: #e8efff;
+  --color-primary-100: #d4e0fc;
+  --color-primary-200: #acc3f5;
+  --color-primary-300: #84a6ee;
+  --color-primary-400: #5b89e7;
+  --color-primary-500: #336ce0;
+  --color-primary-600: #0b4fd9;
+  --color-primary-700: #0a44bd;
+  --color-primary-800: #093696;
+  --color-primary-900: #08286e;
 
-  --color-accent-50: #fef3e6;
-  --color-accent-100: #fde7cc;
-  --color-accent-200: #fbd099;
-  --color-accent-300: #f9b866;
-  --color-accent-400: #f7a133;
-  --color-accent-500: #f58900;
-  --color-accent-600: #c46e00;
-  --color-accent-700: #935200;
-  --color-accent-800: #623700;
-  --color-accent-900: #311b00;
+  /* Secondary — ed-gold (sparing editorial accent, never interactive) */
+  --color-secondary-50: #faf7f0;
+  --color-secondary-100: #f1e7d8;
+  --color-secondary-200: #e6d3b4;
+  --color-secondary-300: #dec8a3;
+  --color-secondary-400: #cba86f;
+  --color-secondary-500: #b8893a;
+  --color-secondary-600: #87652d;
+  --color-secondary-700: #57421f;
+  --color-secondary-800: #3a2c15;
+  --color-secondary-900: #241d11;
 
-  --color-success-50: #e6f7ef;
-  --color-success-100: #ccefdf;
-  --color-success-200: #99dfbf;
-  --color-success-300: #66cf9f;
-  --color-success-400: #33bf7f;
-  --color-success-500: #00af5f;
-  --color-success-600: #008c4c;
+  /* Accent — ed-sage (sparing editorial accent, never interactive) */
+  --color-accent-50: #f1f3f2;
+  --color-accent-100: #e3e9e6;
+  --color-accent-200: #dbe1de;
+  --color-accent-300: #abbab2;
+  --color-accent-400: #7a9286;
+  --color-accent-500: #4a6b5a;
+  --color-accent-600: #385044;
+  --color-accent-700: #26352d;
+  --color-accent-800: #1b2520;
+  --color-accent-900: #141916;
+
+  /* Success — status only (success-700 #006939 is safe under white text) */
+  --color-success-50: #ebf4f0;
+  --color-success-100: #d6e9e0;
+  --color-success-200: #afd5c4;
+  --color-success-300: #85c0a4;
+  --color-success-400: #3a986e;
+  --color-success-500: #159a5a;
+  --color-success-600: #007a43;
   --color-success-700: #006939;
-  --color-success-800: #004626;
-  --color-success-900: #002313;
+  --color-success-800: #053d23;
+  --color-success-900: #081811;
 
-  --color-warning-50: #fff8e6;
+  /* Warning — status only (warning-500 #FFB900, pair with dark text + icon) */
+  --color-warning-50: #fff9eb;
   --color-warning-100: #fff1cc;
   --color-warning-200: #ffe399;
-  --color-warning-300: #ffd566;
-  --color-warning-400: #ffc733;
+  --color-warning-300: #ffde88;
+  --color-warning-400: #ffcc44;
   --color-warning-500: #ffb900;
-  --color-warning-600: #cc9400;
-  --color-warning-700: #996f00;
-  --color-warning-800: #664a00;
-  --color-warning-900: #332500;
+  --color-warning-600: #ba8803;
+  --color-warning-700: #765706;
+  --color-warning-800: #4a3806;
+  --color-warning-900: #2f2408;
 
-  --color-error-50: #fceaea;
-  --color-error-100: #f9d5d5;
-  --color-error-200: #f3abab;
-  --color-error-300: #ed8282;
-  --color-error-400: #e75858;
-  --color-error-500: #e12e2e;
+  /* Error — ed-red (urgency / destructive; #8C0A20 is red-ink for text) */
+  --color-error-50: #fbecee;
+  --color-error-100: #f6d6db;
+  --color-error-200: #f4cfd5;
+  --color-error-300: #e58f9d;
+  --color-error-400: #d75066;
+  --color-error-500: #c8102e;
   --color-error-600: #b42525;
-  --color-error-700: #871c1c;
-  --color-error-800: #5a1212;
-  --color-error-900: #2d0909;
+  --color-error-700: #8c0a20;
+  --color-error-800: #4f0a16;
+  --color-error-900: #1e0a0d;
 
-  --color-gray-50: #f8f9fa;
-  --color-gray-100: #f1f3f5;
-  --color-gray-200: #e9ecef;
-  --color-gray-300: #dee2e6;
-  --color-gray-400: #ced4da;
-  --color-gray-500: #adb5bd;
-  --color-gray-600: #868e96;
-  --color-gray-700: #495057;
-  --color-gray-800: #343a40;
-  --color-gray-900: #212529;
+  /* Gray — ed ink / paper / rule hierarchy (cool, blue-tinted) */
+  --color-gray-50: #f4f7fc; /* paper-2 — tinted sections */
+  --color-gray-100: #e6ecf5; /* paper-3 — wells */
+  --color-gray-200: #dbe3ef; /* rule — default borders */
+  --color-gray-300: #9fb2cc; /* rule-strong — emphasised borders */
+  --color-gray-400: #8294ae;
+  --color-gray-500: #657690;
+  --color-gray-600: #485873;
+  --color-gray-700: #2b3a55; /* ink-2 — body copy */
+  --color-gray-800: #1c2a44;
+  --color-gray-900: #0c1b33; /* ink — headings & primary text */
+
+  /* Named editorial tokens — use directly (bg-ed-navy, text-ed-ink, …) */
+  --color-ed-ink: #0c1b33;
+  --color-ed-ink-2: #2b3a55;
+  --color-ed-ink-3: #252629;
+  --color-ed-ink-4: #8a95aa;
+  --color-ed-paper: #ffffff;
+  --color-ed-paper-2: #f4f7fc;
+  --color-ed-paper-3: #e6ecf5;
+  --color-ed-rule: #dbe3ef;
+  --color-ed-rule-strong: #9fb2cc;
+  --color-ed-navy: #0b4fd9;
+  --color-ed-navy-2: #0a44bd;
+  --color-ed-navy-ink: #08286e;
+  --color-ed-navy-tint: #e8efff;
+  --color-ed-red: #c8102e;
+  --color-ed-red-ink: #8c0a20;
+  --color-ed-sage: #4a6b5a;
+  --color-ed-gold: #b8893a;
+
+  /* Container widths (guideline tokens) */
+  --container-page: 1504px;
+  --container-page-narrow: 1040px;
+
+  /* Square corners — the style uses rules & borders, not rounded cards */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  /* Elevation is a hairline rule, never a blurred shadow (guideline) */
+  --shadow-2xs: 0 0 0 1px #dbe3ef;
+  --shadow-xs: 0 0 0 1px #dbe3ef;
+  --shadow-sm: 0 0 0 1px #dbe3ef;
+  --shadow-md: 0 0 0 1px #dbe3ef;
+  --shadow-lg: 0 0 0 1px #9fb2cc;
+  --shadow-xl: 0 0 0 1px #9fb2cc;
+  --shadow-2xl: 0 0 0 1px #9fb2cc;
 
   --animate-fade-in: fadeIn 0.5s ease-in-out;
   --animate-slide-in: slideIn 0.5s ease-out;
@@ -117,7 +175,7 @@
 
 /* Checklist styling */
 .task-list-item {
-  @apply text-base text-gray-700 leading-relaxed relative flex items-start gap-3 font-sans rounded-md mb-5 transition-all duration-200 border border-transparent cursor-pointer items-center;
+  @apply text-base text-gray-700 leading-relaxed relative flex items-start gap-3 font-sans mb-5 transition-all duration-200 border border-transparent cursor-pointer items-center;
 }
 
 /* Sticky table styling */
@@ -132,52 +190,109 @@
   z-index: 10;
   width: var(--first-col-width, 12rem);
   min-width: var(--first-col-width, 12rem);
-  background-color: white;
-  border-right: 2px solid #9ca3af;
+  background-color: #ffffff;
+  border-right: 1px solid #9fb2cc;
 }
 
 .sticky-table thead th:first-child {
-  background-color: #f9fafb;
+  background-color: #f4f7fc;
 }
 
 .sticky-table tbody tr:hover td:first-child {
-  background-color: #f3f4f6;
+  background-color: #e6ecf5;
 }
 
-/* ---- Botolan redesign: global polish ---- */
+/* ---- BetterGov editorial base ---- */
 body {
-  background-color: #f8fafc;
-  color: #1a1420;
+  /* ed-paper surface, ed-ink-2 body text */
+  background-color: #ffffff;
+  color: #2b3a55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Display serif for page + section headings */
+/* Display face (Figtree) for page + section headings; ink for strong text */
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  color: #0c1b33;
 }
 
-/* Softer, deeper cards site-wide */
+/* Headings on dark surfaces (hero, footer, navy panels) must follow the
+   surface's light text, not the dark ink above — otherwise they render
+   dark-on-dark and become unreadable. */
+.text-white :is(h1, h2, h3, h4) {
+  color: inherit;
+}
+
+/* Elevation is a hairline rule, not a shadow (guideline: borders not shadows) */
 :root {
-  --bb-shadow-card:
-    0 1px 2px rgba(26, 20, 32, 0.04), 0 8px 24px -16px rgba(26, 20, 32, 0.25);
-  --bb-shadow-lift: 0 18px 40px -24px rgba(26, 20, 32, 0.35);
+  --bb-shadow-card: 0 0 0 1px #dbe3ef;
+  --bb-shadow-lift: 0 0 0 1px #9fb2cc;
 }
 
-/* Small uppercase kicker label used above section headings */
+/* Eyebrow / kicker — mono label, uppercase, letter-spaced; never a pill */
 .bb-kicker {
   display: inline-block;
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-primary-600);
-  background: var(--color-primary-50);
-  padding: 0.3rem 0.7rem;
-  border-radius: 9999px;
+  color: var(--color-ed-navy);
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Inline body links — navy, underlined so they read without colour alone */
+.prose a {
+  color: var(--color-ed-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose a:hover {
+  color: var(--color-ed-navy-ink);
+}
+
+/* ---- Accessibility: an always-visible keyboard focus indicator ---- *
+ * Uses !important so it also applies where a component set focus:outline-none,
+ * guaranteeing no interactive element is left without a visible focus ring. */
+:is(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex]:not([tabindex='-1'])
+):focus-visible {
+  outline: 2px solid var(--color-ed-navy) !important;
+  outline-offset: 2px;
+}
+/* Light ring on dark surfaces for contrast. */
+.text-white :is(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: #ffffff !important;
+}
+
+/* Skip-to-content link — off-screen until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3.5rem;
+  z-index: 100;
+  background: var(--color-ed-navy);
+  color: #ffffff;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 1rem;
 }
 
 /* Gentle entrance for main content */

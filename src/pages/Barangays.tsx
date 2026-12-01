@@ -57,6 +57,7 @@ export default function Barangays() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Directory"
           title={`The ${BARANGAY_COUNT} Barangays of ${siteConfig.shortName}`}
           description={`${siteConfig.name} is made up of ${BARANGAY_COUNT} barangays. Populations are from the 2020 Census (PSA).`}
@@ -87,7 +88,7 @@ export default function Barangays() {
         {/* Controls */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-1 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3">
-            <Search className="h-4 w-4 text-gray-400" aria-hidden="true" />
+            <Search className="h-4 w-4 text-gray-500" aria-hidden="true" />
             <label htmlFor="bgy-search" className="sr-only">
               Search barangays
             </label>
@@ -170,7 +171,7 @@ export default function Barangays() {
                           aria-hidden="true"
                         />
                         <span className="truncate">
-                          <span className="text-gray-400">Captain: </span>
+                          <span className="text-gray-500">Captain: </span>
                           {captain}
                         </span>
                       </div>
@@ -202,7 +203,7 @@ export default function Barangays() {
                     </div>
 
                     <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
-                      <span className="text-xs font-medium text-gray-400">
+                      <span className="text-xs font-medium text-gray-500">
                         View details
                       </span>
                       <ArrowRight

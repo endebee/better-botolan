@@ -36,6 +36,7 @@ export default function Directory() {
         />
 
         <SectionHeading
+          level={1}
           kicker="Directory"
           title="Government Directory"
           description="Municipal offices and the 31 barangay captains. Entries marked 'To be confirmed' are being verified with the Municipal Hall."
@@ -60,7 +61,7 @@ export default function Directory() {
                 </h3>
                 <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-600">
                   <UserRound
-                    className="h-4 w-4 text-gray-400"
+                    className="h-4 w-4 text-gray-500"
                     aria-hidden="true"
                   />
                   {d.head ?? TBC}
@@ -82,7 +83,7 @@ export default function Directory() {
             Barangay captains
           </h2>
           <div className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 sm:w-72">
-            <Search className="h-4 w-4 text-gray-400" aria-hidden="true" />
+            <Search className="h-4 w-4 text-gray-500" aria-hidden="true" />
             <label htmlFor="dir-search" className="sr-only">
               Search barangay
             </label>
