@@ -151,8 +151,25 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6">
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-gray-500">{t('footer.copyright')}</p>
+          <nav
+            aria-label="Legal and policy"
+            className="flex flex-wrap gap-x-5 gap-y-2"
+          >
+            <Link to="/privacy" className={linkClass}>
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className={linkClass}>
+              Terms of Use
+            </Link>
+            <Link to="/accessibility" className={linkClass}>
+              Accessibility
+            </Link>
+            <Link to="/disclaimer" className={linkClass}>
+              Disclaimer
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
