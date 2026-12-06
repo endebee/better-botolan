@@ -5,7 +5,11 @@
  * and Statement of Financial Performance) and the Independent Auditor's Report.
  *
  * Every year's figures cross-foot: Assets = Liabilities + Equity, and
- * Income - Expenses = Surplus (verified on load by assertBalances() below).
+ * Revenue - Expenses + Net Subsidy + Net Non-operating = Surplus
+ * (the COA Statement of Financial Performance bridge; verified on load by
+ * assertBalances() below). Figures reconcile to audits.bettergov.ph (the
+ * BetterGov COA Annual Financial Report portal) to the peso: assets,
+ * liabilities, equity, revenue, expenses and surplus all match that source.
  *
  * COA Annual Audit Reports are public documents issued by the Commission on
  * Audit. Host each PDF at public/documents/coa/<reportFile> to let residents
@@ -31,8 +35,15 @@ export interface CoaYear {
   assets: number;
   liabilities: number;
   equity: number;
-  income: number;
+  /** Total Revenue (COA Statement of Financial Performance, top line). */
+  revenue: number;
+  /** Total Current Operating Expenses. */
   expenses: number;
+  /** Net Financial Assistance / Subsidy (added after operating result). */
+  netSubsidies: number;
+  /** Net gains/losses and other non-operating items. */
+  netNonOperating: number;
+  /** Surplus for the period = revenue - expenses + subsidies + non-operating. */
   surplus: number;
   /** Plain-language reason COA qualified the opinion. */
   opinionBasis: string;
@@ -62,8 +73,10 @@ export const coaAudit: CoaYear[] = [
     assets: 866988690.88,
     liabilities: 328582499.12,
     equity: 538406191.76,
-    income: 372306511.96,
-    expenses: 348548630.05,
+    revenue: 317388624.85,
+    expenses: 348498630.05,
+    netSubsidies: 54867887.11,
+    netNonOperating: 0,
     surplus: 23757881.91,
     opinionBasis:
       'Asset accounts were misrecorded — assets understated by ₱11.84M, liabilities by ₱8.17M and equity by ₱3.67M (unreleased checks, inventories, and PPE booked as expenses).',
@@ -81,8 +94,10 @@ export const coaAudit: CoaYear[] = [
     assets: 1054965680.87,
     liabilities: 391997757.86,
     equity: 662967923.01,
-    income: 387067433.86,
-    expenses: 373491940.06,
+    revenue: 359302046.9,
+    expenses: 368102153.24,
+    netSubsidies: 22375600.14,
+    netNonOperating: 0,
     surplus: 13575493.8,
     opinionBasis:
       'Inventory and PPE accounting errors overstated Inventories, PPE and Government Equity (net ₱3.19M inventories and ₱9.57M PPE).',
@@ -100,8 +115,10 @@ export const coaAudit: CoaYear[] = [
     assets: 1388390580.93,
     liabilities: 520351314.03,
     equity: 868039266.9,
-    income: 511691730.46,
-    expenses: 444789526.32,
+    revenue: 498219128.21,
+    expenses: 444405592.73,
+    netSubsidies: 13088668.66,
+    netNonOperating: 0,
     surplus: 66902204.14,
     opinionBasis:
       'Completed projects were not recorded to PPE, depreciation was missing and delivered PPE unrecognized — PPE understated by ₱9.45M and accounts payable by ₱9.62M.',
@@ -126,8 +143,10 @@ export const coaAudit: CoaYear[] = [
     assets: 1683730852.38,
     liabilities: 642418756.72,
     equity: 1041312095.66,
-    income: 664337327.2,
-    expenses: 525866204.55,
+    revenue: 630853130.75,
+    expenses: 517080010.63,
+    netSubsidies: 24698002.53,
+    netNonOperating: 0,
     surplus: 138471122.65,
     opinionBasis:
       'PPE understated by ₱14.92M (unrecorded projects, over-depreciation, uncapitalized borrowing cost); plus inter-agency payable and LDRRMF transfer misstatements — net asset understatement ₱22.31M.',
@@ -157,8 +176,10 @@ export const coaAudit: CoaYear[] = [
     assets: 1842977786.19,
     liabilities: 663906678.01,
     equity: 1179071108.18,
-    income: 789760456.78,
-    expenses: 662148118.37,
+    revenue: 671906122.22,
+    expenses: 652213504.37,
+    netSubsidies: 107919720.56,
+    netNonOperating: 0,
     surplus: 127612338.41,
     opinionBasis:
       'Deviations from prescribed procedures and non-compliance produced errors in several account balances, notably inventories and PPE.',
@@ -185,8 +206,10 @@ export const coaAudit: CoaYear[] = [
     assets: 2072201510.88,
     liabilities: 830629795.2,
     equity: 1241571715.68,
-    income: 692480235.07,
-    expenses: 674235431.98,
+    revenue: 567803939.8,
+    expenses: 673381821.98,
+    netSubsidies: 123433685.27,
+    netNonOperating: 389000,
     surplus: 18244803.09,
     opinionBasis:
       'Deviations from prescribed procedures and non-compliance produced errors in several account balances, notably Construction in Progress and cash advances.',
@@ -291,7 +314,15 @@ export const coaRevenue: Record<number, { total: number; nta: number }> = {
 function assertBalances(rows: CoaYear[]): void {
   for (const r of rows) {
     const bs = Math.round((r.liabilities + r.equity - r.assets) * 100) / 100;
-    const op = Math.round((r.income - r.expenses - r.surplus) * 100) / 100;
+    const op =
+      Math.round(
+        (r.revenue -
+          r.expenses +
+          r.netSubsidies +
+          r.netNonOperating -
+          r.surplus) *
+          100
+      ) / 100;
     if (bs !== 0 || op !== 0) {
       console.warn(
         `COA ${r.year}: cross-foot mismatch (balance ${bs}, operating ${op})`

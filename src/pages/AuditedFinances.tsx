@@ -12,6 +12,7 @@ import { Heading } from '../components/ui/Heading';
 import { Text } from '../components/ui/Text';
 import SEO from '../components/SEO';
 import { siteConfig } from '../config/site';
+import { useReveal } from '../hooks/useReveal';
 import {
   type AuditOpinion,
   type CoaExpenseDetail,
@@ -22,6 +23,12 @@ import {
   coaLatest,
   coaRevenue,
 } from '../data/coaAudit';
+import {
+  dbmNta,
+  dbmNtaForward,
+  dbmNtaYears,
+  DBM_NTA_URL,
+} from '../data/dbmNta';
 
 // Optional report PDFs: drop ANY of the year's COA PDFs in
 // src/assets/coa-reports/ (original filenames are fine). The resolver below
@@ -100,7 +107,7 @@ function OpinionBadge({ opinion }: { opinion: AuditOpinion }) {
   );
 }
 
-/** Inline SVG trend of audited income vs expenses (no animation required). */
+/** Inline SVG trend of audited revenue vs expenses (no animation required). */
 function TrendChart() {
   const W = 720;
   const H = 300;
@@ -112,7 +119,7 @@ function TrendChart() {
   const maxY = 900_000_000;
   const x = (i: number) => padL + (i * (W - padL - padR)) / (rows.length - 1);
   const y = (v: number) => padT + (1 - v / maxY) * (H - padT - padB);
-  const line = (key: 'income' | 'expenses') =>
+  const line = (key: 'revenue' | 'expenses') =>
     rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${y(r[key])}`).join(' ');
   const gridY = [0, 225_000_000, 450_000_000, 675_000_000, 900_000_000];
 
@@ -121,7 +128,7 @@ function TrendChart() {
       viewBox={`0 0 ${W} ${H}`}
       className="h-auto w-full"
       role="img"
-      aria-label="Audited income versus expenses, 2020 to 2025, in pesos"
+      aria-label="Audited revenue versus expenses, 2020 to 2025, in pesos"
     >
       {gridY.map(g => (
         <g key={g}>
@@ -162,11 +169,16 @@ function TrendChart() {
         stroke="#c8102e"
         strokeWidth={2.5}
       />
-      <path d={line('income')} fill="none" stroke="#0b4fd9" strokeWidth={2.5} />
+      <path
+        d={line('revenue')}
+        fill="none"
+        stroke="#0b4fd9"
+        strokeWidth={2.5}
+      />
       {rows.map((r, i) => (
         <g key={`pt-${r.year}`}>
           <circle cx={x(i)} cy={y(r.expenses)} r={3.5} fill="#c8102e" />
-          <circle cx={x(i)} cy={y(r.income)} r={3.5} fill="#0b4fd9" />
+          <circle cx={x(i)} cy={y(r.revenue)} r={3.5} fill="#0b4fd9" />
         </g>
       ))}
     </svg>
@@ -193,6 +205,85 @@ function Stat({
   );
 }
 
+/** Show a negative amount as (₱X.XM), positive as ₱X.XM. */
+function pesoSigned(n: number): string {
+  return n < 0 ? `(${peso(Math.abs(n))})` : peso(n);
+}
+
+/**
+ * The COA Statement of Financial Performance bridge for the latest year:
+ * Revenue − Expenses = operating result, then + Net Subsidy (+ non-operating)
+ * = Surplus for the year. Mirrors how audits.bettergov.ph presents the data.
+ */
+function IncomeBridge() {
+  const y = coaLatest;
+  const operating = y.revenue - y.expenses;
+  const rows: {
+    label: string;
+    value: string;
+    kind: 'base' | 'result' | 'total';
+  }[] = [
+    { label: 'Revenue', value: peso(y.revenue), kind: 'base' },
+    { label: 'less  Expenses', value: `(${peso(y.expenses)})`, kind: 'base' },
+    {
+      label: 'Result from operations',
+      value: pesoSigned(operating),
+      kind: 'result',
+    },
+    {
+      label: 'add  Net national subsidy',
+      value: peso(y.netSubsidies),
+      kind: 'base',
+    },
+    ...(y.netNonOperating
+      ? [
+          {
+            label: 'add  Net non-operating',
+            value: peso(y.netNonOperating),
+            kind: 'base' as const,
+          },
+        ]
+      : []),
+    { label: `Surplus for ${y.year}`, value: peso(y.surplus), kind: 'total' },
+  ];
+  return (
+    <div className="mt-8 border border-gray-200 bg-white p-5">
+      <h2 className="font-display text-lg font-bold text-gray-900">
+        How the {y.year} surplus is reached
+      </h2>
+      <p className="mt-1 max-w-3xl text-sm text-gray-600">
+        Botolan&rsquo;s own revenue did not cover its expenses in {y.year}. The
+        national government&rsquo;s financial subsidy closed the gap, leaving an
+        audited surplus. This is the Statement of Financial Performance, the way
+        COA presents it.
+      </p>
+      <dl className="mt-4 max-w-md divide-y divide-gray-100 border border-gray-200">
+        {rows.map(r => (
+          <div
+            key={r.label}
+            className={
+              'flex items-center justify-between px-4 py-2.5 text-sm ' +
+              (r.kind === 'total'
+                ? 'bg-primary-50 font-bold text-gray-900'
+                : r.kind === 'result'
+                  ? 'bg-gray-50 font-semibold text-gray-800'
+                  : 'text-gray-700')
+            }
+          >
+            <dt>{r.label}</dt>
+            <dd className="font-mono tabular-nums">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs text-gray-500">
+        A deficit from operations shown in (parentheses) is normal for
+        Philippine LGUs, which rely on the National Tax Allotment and national
+        subsidies. Figures match the BetterGov COA audit portal.
+      </p>
+    </div>
+  );
+}
+
 const EXP_CATS: {
   key: keyof CoaExpenseDetail;
   label: string;
@@ -205,13 +296,14 @@ const EXP_CATS: {
 ];
 
 function ExpenseBreakdown() {
+  const { ref, shown } = useReveal<HTMLDivElement>();
   const rows = coaAudit.map(y => {
     const d = coaExpenseDetail[y.year];
     const total = d.ps + d.mooe + d.financial + d.nonCash;
     return { year: y.year, d, total };
   });
   return (
-    <div className="mt-8 border border-gray-200 bg-white p-5">
+    <div ref={ref} className="mt-8 border border-gray-200 bg-white p-5">
       <h2 className="font-display text-lg font-bold text-gray-900">
         Where the money goes — expenses by category
       </h2>
@@ -233,19 +325,23 @@ function ExpenseBreakdown() {
         ))}
       </div>
       <div className="mt-4 space-y-2">
-        {rows.map(r => (
+        {rows.map((r, i) => (
           <div key={r.year} className="flex items-center gap-3">
             <span className="w-9 shrink-0 font-mono text-xs text-gray-500">
               {r.year}
             </span>
             <div
-              className="flex h-5 flex-1 overflow-hidden border border-gray-200"
+              className="flex h-5 flex-1 origin-left overflow-hidden border border-gray-200 motion-reduce:transition-none"
               role="img"
               aria-label={`${r.year}: MOOE ${peso(r.d.mooe)}, personnel ${peso(
                 r.d.ps
               )}, depreciation ${peso(r.d.nonCash)}, debt service ${peso(
                 r.d.financial
               )}`}
+              style={{
+                transform: shown ? 'scaleX(1)' : 'scaleX(0)',
+                transition: `transform 0.7s ease-out ${i * 70}ms`,
+              }}
             >
               {EXP_CATS.map(c => (
                 <div
@@ -263,6 +359,34 @@ function ExpenseBreakdown() {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+function DevProjectCard({ d }: { d: (typeof coaDevProjects)[number] }) {
+  const { ref, shown } = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref} className="border border-gray-200 bg-white p-4">
+      <div className="flex items-center justify-between">
+        <span className="font-semibold text-gray-900">CY {d.year}</span>
+        <span className="text-sm font-bold text-primary-700">{d.rate}%</span>
+      </div>
+      <div
+        className="mt-2 h-2 w-full bg-gray-100"
+        role="img"
+        aria-label={`${d.completed} of ${d.planned} projects completed`}
+      >
+        <div
+          className="h-2 bg-primary-600 motion-reduce:transition-none"
+          style={{
+            width: shown ? `${Math.min(100, d.rate)}%` : '0%',
+            transition: 'width 0.9s ease-out',
+          }}
+        />
+      </div>
+      <p className="mt-2 text-xs text-gray-600">
+        {d.completed} of {d.planned} planned projects completed
+      </p>
     </div>
   );
 }
@@ -335,25 +459,29 @@ export default function AuditedFinances() {
           </div>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Stat label="Total assets" value={peso(coaLatest.assets)} />
-            <Stat label="Income" value={peso(coaLatest.income)} />
+            <Stat label="Revenue" value={peso(coaLatest.revenue)} />
             <Stat label="Expenses" value={peso(coaLatest.expenses)} />
             <Stat
               label="Surplus"
               value={peso(coaLatest.surplus)}
-              sub="Income less expenses"
+              sub="After national subsidy"
             />
           </div>
         </div>
+
+        {/* How the surplus is reached — the COA Statement of Financial
+            Performance bridge (revenue → surplus). */}
+        <IncomeBridge />
 
         {/* Trend chart */}
         <div className="mt-8 border border-gray-200 bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-lg font-bold text-gray-900">
-              Audited income vs expenses, 2020–2025
+              Audited revenue vs expenses, 2020–2025
             </h2>
             <div className="flex items-center gap-4 text-xs text-gray-600">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-4 bg-primary-600" /> Income
+                <span className="h-2 w-4 bg-primary-600" /> Revenue
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-4 bg-error-600" /> Expenses
@@ -364,8 +492,9 @@ export default function AuditedFinances() {
             <TrendChart />
           </div>
           <p className="mt-2 text-xs text-gray-500">
-            Income peaked at {peso(1e6 * 789.8)} in 2024, then fell in 2025
-            while expenses kept rising — narrowing the surplus to{' '}
+            In several years — including {coaLatest.year} — expenses run above
+            Botolan&rsquo;s own revenue; the national subsidy (shown in the
+            bridge above) is what carries the town to an audited surplus of{' '}
             {peso(coaLatest.surplus)}.
           </p>
         </div>
@@ -373,24 +502,66 @@ export default function AuditedFinances() {
         {/* Expenses by category */}
         <ExpenseBreakdown />
 
-        {/* Revenue — NTA dependence (the one clean revenue figure) */}
-        <div className="mt-8 flex items-start gap-3 border border-gray-200 bg-primary-50 p-4">
-          <Landmark
-            className="mt-0.5 h-5 w-5 shrink-0 text-primary-700"
-            aria-hidden="true"
-          />
-          <div className="text-sm text-gray-700">
-            <p className="font-semibold text-gray-900">
-              The town runs mostly on the National Tax Allotment
+        {/* Revenue — NTA dependence + DBM COMPASS reconciliation */}
+        <div className="mt-8 border border-gray-200 bg-primary-50 p-5">
+          <div className="flex items-start gap-3">
+            <Landmark
+              className="mt-0.5 h-5 w-5 shrink-0 text-primary-700"
+              aria-hidden="true"
+            />
+            <div className="text-sm text-gray-700">
+              <p className="font-semibold text-gray-900">
+                The town runs mostly on the National Tax Allotment
+              </p>
+              <p className="mt-1">
+                The Share from National Taxes (NTA, formerly the IRA) is the
+                single largest source of revenue every year — rising from{' '}
+                {peso(coaRevenue[2020].nta)} in 2020 to{' '}
+                {peso(coaRevenue[2025].nta)} in 2025. Local taxes, fees and
+                other income make up the remainder. (A detailed local-tax split
+                isn&rsquo;t shown — the audited tax line carries a
+                classification inconsistency in 2023–2024.)
+              </p>
+              <p className="mt-2">
+                <strong>Reconciled with the source:</strong> every year&rsquo;s
+                NTA matches the official <strong>DBM COMPASS</strong> allocation
+                and the COA audit to the peso. The audited figures above add a
+                small share of other national taxes on top of the pure NTA, so
+                they run a few thousand pesos above the DBM allocation in
+                2022–2024.
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 border-t border-primary-200 pt-4">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-700">
+              DBM-approved NTA allocation
             </p>
-            <p className="mt-1">
-              The Share from National Taxes (NTA, formerly the IRA) is the
-              single largest source of revenue every year — rising from{' '}
-              {peso(coaRevenue[2020].nta)} in 2020 to{' '}
-              {peso(coaRevenue[2025].nta)} in 2025. Local taxes, fees and other
-              income make up the remainder. A detailed local-tax breakdown is
-              not shown here because the audited tax line carries a
-              classification inconsistency in 2023–2024.
+            <div className="mt-2 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-6">
+              {dbmNtaYears.map(y => (
+                <div key={y}>
+                  <p className="text-xs text-gray-500">
+                    {y}
+                    {dbmNtaForward.includes(y) && (
+                      <span className="text-primary-700"> · upcoming</span>
+                    )}
+                  </p>
+                  <p className="text-sm font-bold text-gray-900">
+                    {peso(dbmNta[y])}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-gray-500">
+              Source:{' '}
+              <a
+                href={DBM_NTA_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 hover:text-primary-700"
+              >
+                DBM COMPASS
+              </a>
+              . 2026–2027 are approved allocations for the years ahead.
             </p>
           </div>
         </div>
@@ -407,32 +578,7 @@ export default function AuditedFinances() {
             </p>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {coaDevProjects.map(d => (
-                <div
-                  key={d.year}
-                  className="border border-gray-200 bg-white p-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-900">
-                      CY {d.year}
-                    </span>
-                    <span className="text-sm font-bold text-primary-700">
-                      {d.rate}%
-                    </span>
-                  </div>
-                  <div
-                    className="mt-2 h-2 w-full bg-gray-100"
-                    role="img"
-                    aria-label={`${d.completed} of ${d.planned} projects completed`}
-                  >
-                    <div
-                      className="h-2 bg-primary-600"
-                      style={{ width: `${Math.min(100, d.rate)}%` }}
-                    />
-                  </div>
-                  <p className="mt-2 text-xs text-gray-600">
-                    {d.completed} of {d.planned} planned projects completed
-                  </p>
-                </div>
+                <DevProjectCard key={d.year} d={d} />
               ))}
             </div>
           </div>
@@ -475,14 +621,15 @@ export default function AuditedFinances() {
                     )}
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3 lg:grid-cols-6">
+                  <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4 lg:grid-cols-7">
                     {(
                       [
                         ['Assets', y.assets],
                         ['Liabilities', y.liabilities],
                         ['Equity', y.equity],
-                        ['Income', y.income],
+                        ['Revenue', y.revenue],
                         ['Expenses', y.expenses],
+                        ['Net subsidy', y.netSubsidies],
                         ['Surplus', y.surplus],
                       ] as const
                     ).map(([k, v]) => (

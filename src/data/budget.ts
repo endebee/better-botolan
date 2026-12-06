@@ -87,7 +87,8 @@ export const keyFigures: KeyFigure[] = [
     label: 'National Tax Allotment',
     value: 399_038_038,
     prefix: '₱',
-    detail: "Botolan's NTA so far in 2026 — 83.1% of the town's income.",
+    detail:
+      "Botolan's NTA as of Q3 2026 (year-to-date) — 83.1% of income so far. Full-year DBM allocation: ₱532.05M.",
     confirmed: true,
   },
   {

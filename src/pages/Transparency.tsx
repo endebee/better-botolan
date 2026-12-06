@@ -15,6 +15,7 @@ import { Text } from '../components/ui/Text';
 import SEO from '../components/SEO';
 import { siteConfig } from '../config/site';
 import { BUDGET_SITE } from '../lib/budgetApi';
+import { DBM_NTA_URL } from '../data/dbmNta';
 import {
   recentResolutions,
   RESOLUTIONS_SOURCE,
@@ -183,23 +184,61 @@ export default function Transparency() {
           </a>
         </section>
 
-        <div className="mt-8 rounded-xl bg-gray-50 p-6">
+        <div className="mt-8 border border-gray-200 bg-gray-50 p-6">
           <h2 className="text-base font-semibold text-gray-900">
-            Where the budget data comes from
+            Where this data comes from
           </h2>
           <p className="mt-2 text-sm text-gray-700">
-            The budget figures on this portal come from the{' '}
-            <a
-              href={`${BUDGET_SITE}/docs`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-primary-600 underline"
-            >
-              BetterGov.ph Budget API
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-            , which is built from Department of Budget and Management (DBM)
-            publications. Always verify against official DBM documents before
+            Every figure in this section is traceable to an official source:
+          </p>
+          <ul className="mt-3 space-y-1.5 text-sm text-gray-700">
+            <li>
+              <strong>BLGF</strong> — Bureau of Local Government Finance,
+              Statement of Receipts and Expenditures (the budget dashboard).
+            </li>
+            <li>
+              <strong>COA</strong> — Commission on Audit Annual Audit Reports,
+              2020–2025 (the{' '}
+              <Link
+                to="/audited-finances"
+                className="text-primary-600 underline"
+              >
+                audited finances
+              </Link>
+              ).
+            </li>
+            <li>
+              <strong>DBM COMPASS</strong> — National Tax Allotment allocations
+              (
+              <a
+                href={DBM_NTA_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-0.5 text-primary-600 underline"
+              >
+                compass.gov.ph/nta
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              ).
+            </li>
+            <li>
+              <strong>BetterGov.ph Budget API</strong> — national-government
+              budget lines (
+              <a
+                href={`${BUDGET_SITE}/docs`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-0.5 text-primary-600 underline"
+              >
+                docs
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              ).
+            </li>
+          </ul>
+          <p className="mt-3 text-xs text-gray-500">
+            The NTA figures reconcile across BLGF, COA and DBM COMPASS to the
+            peso. Always verify against the official source documents before
             citing in formal work.
           </p>
         </div>

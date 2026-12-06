@@ -14,6 +14,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import SEO from '../components/SEO';
 import NtaGauge from '../components/budget/NtaGauge';
+import { DBM_NTA_URL } from '../data/dbmNta';
 import BudgetSideNav from '../components/budget/BudgetSideNav';
 import { siteConfig } from '../config/site';
 import {
@@ -324,6 +325,21 @@ export default function Budget() {
                   localAmount={localTotal}
                 />
               </div>
+              <p className="mt-2 text-xs text-gray-500">
+                The ₱399.04M here is{' '}
+                <strong>year-to-date through Q3 2026</strong>. Botolan&rsquo;s
+                full-year 2026 NTA allocation from DBM is ₱532.05M. These
+                figures reconcile to the peso with{' '}
+                <a
+                  href={DBM_NTA_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold underline underline-offset-2 hover:text-primary-700"
+                >
+                  DBM COMPASS
+                </a>{' '}
+                and the COA audit.
+              </p>
               <Insight>
                 Like most Philippine towns, Botolan leans heavily on the
                 national government. Because the NTA is such a large share, the

@@ -13,6 +13,8 @@
 export interface Leader {
   name: string;
   position: string;
+  /** Hierarchy tier: 1 = province & district, 2 = municipality. */
+  tier: 1 | 2;
   scope: string;
   party?: string;
   note?: string;
@@ -26,6 +28,7 @@ export const leaders: Leader[] = [
   {
     name: 'Hermogenes E. Ebdane Jr.',
     position: 'Provincial Governor',
+    tier: 1,
     scope: 'Province of Zambales',
     party: 'Sulong Zambales Party',
     note: 'Re-elected in 2025. Leads the provincial government of Zambales.',
@@ -35,6 +38,7 @@ export const leaders: Leader[] = [
   {
     name: 'Doris "Bing" E. Maniquiz',
     position: 'Representative',
+    tier: 1,
     scope: 'Zambales 2nd District (includes Botolan)',
     party: 'Lakas–CMD',
     note: 'Re-elected in 2025. A former Mayor of Botolan (2013–2022).',
@@ -44,6 +48,7 @@ export const leaders: Leader[] = [
   {
     name: 'Jun Omar C. Ebdane',
     position: 'Municipal Mayor',
+    tier: 2,
     scope: 'Municipality of Botolan',
     party: 'Sulong Zambales Party',
     note: 'Re-elected in May 2025. Chief executive of the municipality.',
@@ -52,6 +57,7 @@ export const leaders: Leader[] = [
   {
     name: 'Atty. Edmund Dante D. Perez',
     position: 'Municipal Vice Mayor',
+    tier: 2,
     scope: 'Municipality of Botolan',
     party: 'Sulong Zambales Party',
     note: 'Presiding officer of the Sangguniang Bayan.',

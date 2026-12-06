@@ -1187,18 +1187,6 @@ export const charterServices: CharterService[] = [
       '/services/social-welfare/apply-for-senior-citizen-solo-parent-or-pwd-assistance',
   },
   {
-    service: 'Civil Registry Document (Birth / Marriage / Death Certificate)',
-    office: 'Office of the Municipal Civil Registrar (MCR)',
-    requirements: [
-      'Request form with the details of the record',
-      'Valid ID of the requesting party',
-      'Authorization letter (if filing for someone else)',
-    ],
-    fee: TBC_FEE,
-    processingTime: TBC_TIME,
-    legalBasis: 'Act 3753 (Civil Registry Law)',
-  },
-  {
     service: 'RSBSA Farmer / Fisherfolk Registration',
     office: 'Municipal Agriculture Office (MAO)',
     requirements: [

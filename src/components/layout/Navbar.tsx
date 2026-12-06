@@ -218,6 +218,16 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
+  // Condense the bar once the page is scrolled.
+  const [scrolled, setScrolled] = useState(
+    () => typeof window !== 'undefined' && window.scrollY > 24
+  );
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <>
       <EmergencyBar />
@@ -228,7 +238,12 @@ export default function Navbar() {
         aria-label="Main navigation"
       >
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-20">
+          <div
+            className={cn(
+              'flex items-center justify-between transition-[height] duration-200 motion-reduce:transition-none',
+              scrolled ? 'h-14' : 'h-20'
+            )}
+          >
             {/* Brand */}
             <Link
               to="/"
@@ -238,7 +253,10 @@ export default function Navbar() {
               <img
                 src="/botolan.png"
                 alt=""
-                className="h-12 w-12"
+                className={cn(
+                  'transition-all duration-200 motion-reduce:transition-none',
+                  scrolled ? 'h-10 w-10' : 'h-12 w-12'
+                )}
                 width={48}
                 height={48}
               />

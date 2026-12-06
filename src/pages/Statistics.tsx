@@ -1,24 +1,35 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowRight,
-  Banknote,
+  Baby,
   ExternalLink,
+  GraduationCap,
   Landmark,
   Layers,
-  Lightbulb,
   Ruler,
   Sparkles,
+  TrendingDown,
   TrendingUp,
   Users,
+  Vote,
 } from 'lucide-react';
-import { Link } from 'react-router';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import SEO from '../components/SEO';
 import { barangays, POPULATION_TOTAL_2020 } from '../data/barangays';
-import { priorYearSummary } from '../data/budget';
+import {
+  ageBrackets,
+  ageGroups,
+  dependencyRatio2015,
+  educationStats,
+  medianAge2015,
+  populationHistory,
+  povertyIncidence,
+  voters2019,
+  voterRegistration,
+} from '../data/statistics';
 import { siteConfig } from '../config/site';
+import { useReveal } from '../hooks/useReveal';
 
 const fmt = new Intl.NumberFormat('en-PH');
 
@@ -30,16 +41,7 @@ const HOUSEHOLDS_2015 = 13702;
 const AVG_HH_2015 = 4.21;
 const GROWTH_2015_2020 = 3.11; // PSA annualized
 
-const trend = [
-  { year: 2015, value: POP_2015 },
-  { year: 2020, value: POPULATION_TOTAL_2020 },
-  { year: 2024, value: POP_2024 },
-];
-
-// FY2025 public money per resident (official BLGF SRE ÷ 2024 population).
-const incomePerCapita = priorYearSummary.income / POP_2024;
-const ntaPerCapita = priorYearSummary.nta / POP_2024;
-const spendPerCapita = priorYearSummary.expenditures / POP_2024;
+const trend = populationHistory;
 
 // Growth 2020 -> 2024.
 const growthTotal =
@@ -124,25 +126,30 @@ const tiles: Tile[] = [
 /** Simple animated area chart for the population trend. */
 function PopulationChart() {
   const shown = useRevealed();
-  const minY = 55000;
-  const maxY = 72000;
-  const X = (y: number) => 8 + ((y - 2015) / (2024 - 2015)) * 84;
-  const Y = (v: number) => 50 - ((v - minY) / (maxY - minY)) * 36;
+  const years = trend.map(t => t.year);
+  const minYear = Math.min(...years);
+  const maxYear = Math.max(...years);
+  const maxV = Math.max(...trend.map(t => t.value)) * 1.08;
+  const X = (y: number) => 8 + ((y - minYear) / (maxYear - minYear)) * 84;
+  const Y = (v: number) => 50 - (v / maxV) * 40;
   const line = trend.map(t => `${X(t.year)},${Y(t.value)}`).join(' ');
-  const area = `8,50 ${line} 92,50`;
+  const area = `${X(minYear)},50 ${line} ${X(maxYear)},50`;
   const d = 'M ' + trend.map(t => `${X(t.year)} ${Y(t.value)}`).join(' L ');
+  const labelYears = new Set([minYear, 1990, 2010, maxYear]);
+  const first = trend[0];
+  const last = trend[trend.length - 1];
 
   return (
     <svg
       viewBox="0 0 100 60"
       className="w-full"
       role="img"
-      aria-label="Population over time"
+      aria-label="Population over time, 1960 to 2024"
     >
       <defs>
         <linearGradient id="popFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2563eb" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
+          <stop offset="0%" stopColor="#0b4fd9" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#0b4fd9" stopOpacity="0" />
         </linearGradient>
       </defs>
       <polygon
@@ -156,40 +163,48 @@ function PopulationChart() {
       <path
         d={d}
         fill="none"
-        stroke="#2563eb"
-        strokeWidth="1.5"
+        stroke="#0b4fd9"
+        strokeWidth="1.3"
         strokeLinecap="round"
         strokeLinejoin="round"
         pathLength={1}
         strokeDasharray={1}
         strokeDashoffset={shown ? 0 : 1}
-        style={{ transition: 'stroke-dashoffset 1s ease-out' }}
+        style={{ transition: 'stroke-dashoffset 1.2s ease-out' }}
       />
       {trend.map((t, i) => (
-        <g key={t.year}>
-          <circle
-            cx={X(t.year)}
-            cy={Y(t.value)}
-            r="1.6"
-            fill="#fff"
-            stroke="#2563eb"
-            strokeWidth="1.2"
-            style={{
-              opacity: shown ? 1 : 0,
-              transition: `opacity 0.4s ease-out ${0.6 + i * 0.15}s`,
-            }}
-          />
+        <circle
+          key={t.year}
+          cx={X(t.year)}
+          cy={Y(t.value)}
+          r="1.3"
+          fill="#fff"
+          stroke="#0b4fd9"
+          strokeWidth="1"
+          style={{
+            opacity: shown ? 1 : 0,
+            transition: `opacity 0.4s ease-out ${0.4 + i * 0.08}s`,
+          }}
+        />
+      ))}
+      {[first, last].map(t => (
+        <text
+          key={`v${t.year}`}
+          x={X(t.year)}
+          y={Y(t.value) - 3}
+          textAnchor="middle"
+          fontSize="3.2"
+          fontWeight="700"
+          fill="#0c1b33"
+        >
+          {fmt.format(t.value)}
+        </text>
+      ))}
+      {trend
+        .filter(t => labelYears.has(t.year))
+        .map(t => (
           <text
-            x={X(t.year)}
-            y={Y(t.value) - 3}
-            textAnchor="middle"
-            fontSize="3.2"
-            fontWeight="700"
-            fill="#0f172a"
-          >
-            {fmt.format(t.value)}
-          </text>
-          <text
+            key={`y${t.year}`}
             x={X(t.year)}
             y="57"
             textAnchor="middle"
@@ -198,8 +213,7 @@ function PopulationChart() {
           >
             {t.year}
           </text>
-        </g>
-      ))}
+        ))}
     </svg>
   );
 }
@@ -219,11 +233,230 @@ function Insight({
   );
 }
 
-const PESO0 = new Intl.NumberFormat('en-PH', {
-  style: 'currency',
-  currency: 'PHP',
-  maximumFractionDigits: 0,
-});
+function AgeStructure() {
+  const { ref, shown } = useReveal<HTMLDivElement>();
+  const max = Math.max(...ageBrackets.map(b => b.value));
+  const pct = (n: number) => Math.round((n / ageGroups.total) * 100);
+  const groups = [
+    { label: 'Children (0–14)', v: ageGroups.children },
+    { label: 'Working age (15–64)', v: ageGroups.working },
+    { label: 'Elderly (65+)', v: ageGroups.elderly },
+  ];
+  return (
+    <div
+      ref={ref}
+      className="mt-6 border border-gray-200 bg-white p-5 shadow-[var(--bb-shadow-card)]"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <Baby className="h-5 w-5 text-primary-600" aria-hidden="true" />
+        <h2 className="font-display text-xl font-bold text-gray-900">
+          A young town
+        </h2>
+        <span className="bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-600">
+          2015 Census
+        </span>
+      </div>
+      <p className="mt-1.5 max-w-2xl text-sm text-gray-600">
+        Botolan&rsquo;s median age is {medianAge2015}. More than half the town
+        is under 25, and for every 100 working-age residents there are about{' '}
+        {Math.round(dependencyRatio2015)} dependents — children and elderly.
+      </p>
+      <div className="mt-4 grid grid-cols-3 gap-3">
+        {groups.map(g => (
+          <div key={g.label} className="border border-gray-200 bg-gray-50 p-3">
+            <div className="font-display text-2xl font-bold text-gray-900">
+              {pct(g.v)}%
+            </div>
+            <div className="text-xs text-gray-500">{g.label}</div>
+            <div className="text-xs text-gray-500">{fmt.format(g.v)}</div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 space-y-1">
+        {ageBrackets.map((b, i) => (
+          <div key={b.label} className="flex items-center gap-2">
+            <span className="w-11 shrink-0 text-right font-mono text-[11px] text-gray-500">
+              {b.label}
+            </span>
+            <div className="h-3.5 flex-1 bg-gray-100">
+              <div
+                className="h-full bg-primary-500 motion-reduce:transition-none"
+                style={{
+                  width: shown ? `${(b.value / max) * 100}%` : '0%',
+                  transition: `width 0.8s ease-out ${i * 45}ms`,
+                }}
+              />
+            </div>
+            <span className="w-12 shrink-0 text-right text-[11px] text-gray-600">
+              {fmt.format(b.value)}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function EducationPanel() {
+  const e = educationStats;
+  return (
+    <div className="mt-6 border border-gray-200 bg-white p-5 shadow-[var(--bb-shadow-card)]">
+      <div className="flex items-center gap-2">
+        <GraduationCap
+          className="h-5 w-5 text-primary-600"
+          aria-hidden="true"
+        />
+        <h2 className="font-display text-xl font-bold text-gray-900">
+          Schools in Botolan
+        </h2>
+      </div>
+      <p className="mt-1.5 max-w-2xl text-sm text-gray-600">
+        {e.total} schools serve the town — {e.public} public and {e.private}{' '}
+        private.
+      </p>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {e.byLevel.map(l => (
+          <div key={l.level} className="border border-gray-200 bg-gray-50 p-3">
+            <div className="font-display text-2xl font-bold text-gray-900">
+              {l.count}
+            </div>
+            <div className="text-xs text-gray-500">{l.level}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PovertyPanel() {
+  const { ref, shown } = useReveal<HTMLDivElement>();
+  const latest = povertyIncidence[povertyIncidence.length - 1];
+  const peak = povertyIncidence.find(p => p.year === 2021);
+  const max = Math.max(...povertyIncidence.map(p => p.value));
+  return (
+    <div
+      ref={ref}
+      className="mt-6 border border-gray-200 bg-white p-5 shadow-[var(--bb-shadow-card)]"
+    >
+      <div className="flex items-center gap-2">
+        <TrendingDown className="h-5 w-5 text-primary-600" aria-hidden="true" />
+        <h2 className="font-display text-xl font-bold text-gray-900">
+          Poverty incidence
+        </h2>
+      </div>
+      <p className="mt-1.5 max-w-2xl text-sm text-gray-600">
+        The share of residents living below the poverty line. It rose to{' '}
+        {peak?.value}% in 2021 during the pandemic, then eased to {latest.value}
+        % in {latest.year}.
+      </p>
+      <div className="mt-4 flex items-end gap-2">
+        {povertyIncidence.map((p, i) => (
+          <div key={p.year} className="flex flex-1 flex-col items-center gap-1">
+            <span className="text-[11px] font-semibold text-gray-700">
+              {p.value}%
+            </span>
+            <div className="flex h-24 w-full items-end">
+              <div
+                className="w-full bg-primary-500 motion-reduce:transition-none"
+                style={{
+                  height: shown ? `${(p.value / max) * 100}%` : '0%',
+                  transition: `height 0.8s ease-out ${i * 60}ms`,
+                }}
+              />
+            </div>
+            <span className="text-[11px] text-gray-500">{p.year}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function VotersPanel() {
+  const { ref, shown } = useReveal<HTMLDivElement>();
+  const latest = voterRegistration[voterRegistration.length - 1];
+  const base =
+    voterRegistration.find(v => v.year === 2019) ?? voterRegistration[0];
+  const growth = latest.total - base.total;
+  const growthPct = (growth / base.total) * 100;
+  const malePct = Math.round((voters2019.male / voters2019.total) * 100);
+  const femalePct = 100 - malePct;
+  const max = Math.max(...voterRegistration.map(v => v.total));
+  return (
+    <div
+      ref={ref}
+      className="mt-6 border border-gray-200 bg-white p-5 shadow-[var(--bb-shadow-card)]"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <Vote className="h-5 w-5 text-primary-600" aria-hidden="true" />
+        <h2 className="font-display text-xl font-bold text-gray-900">
+          Registered voters
+        </h2>
+        <span className="bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-600">
+          {latest.year} · COMELEC
+        </span>
+      </div>
+      <p className="mt-1.5 max-w-2xl text-sm text-gray-600">
+        For the {latest.year} elections Botolan had{' '}
+        <strong className="font-semibold text-gray-900">
+          {fmt.format(latest.total)}
+        </strong>{' '}
+        registered voters — up {fmt.format(growth)} ({growthPct.toFixed(1)}%)
+        since 2019. The electorate has grown at every election since 2016.
+      </p>
+
+      {/* Registration trend */}
+      <div className="mt-4 grid grid-cols-4 gap-2">
+        {voterRegistration.map((v, i) => (
+          <div key={v.year} className="flex flex-col items-center gap-1">
+            <span className="text-[11px] font-semibold text-gray-700">
+              {fmt.format(v.total)}
+            </span>
+            <div className="flex h-20 w-full items-end">
+              <div
+                className="w-full bg-primary-500 motion-reduce:transition-none"
+                style={{
+                  height: shown ? `${(v.total / max) * 100}%` : '0%',
+                  transition: `height 0.8s ease-out ${i * 70}ms`,
+                }}
+              />
+            </div>
+            <span className="text-[11px] text-gray-500">{v.year}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Sex split — last year COMELEC published one */}
+      <div className="mt-4 border-t border-gray-100 pt-3">
+        <div className="flex items-center justify-between text-xs text-gray-600">
+          <span>
+            <strong className="font-semibold text-gray-900">{malePct}%</strong>{' '}
+            men · {fmt.format(voters2019.male)}
+          </span>
+          <span>
+            <strong className="font-semibold text-gray-900">
+              {femalePct}%
+            </strong>{' '}
+            women · {fmt.format(voters2019.female)}
+          </span>
+        </div>
+        <div
+          className="mt-1.5 flex h-2.5 overflow-hidden"
+          role="img"
+          aria-label={`${malePct}% men, ${femalePct}% women (2019 breakdown)`}
+        >
+          <div className="bg-primary-600" style={{ width: `${malePct}%` }} />
+          <div className="bg-primary-300" style={{ width: `${femalePct}%` }} />
+        </div>
+        <p className="mt-1.5 text-[11px] text-gray-500">
+          Women have slightly outnumbered men on the voter roll. The sex
+          breakdown shown is from 2019 — the last year COMELEC published a
+          per-municipality split.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function Statistics() {
   const topBarangays = useMemo(
@@ -255,7 +488,7 @@ export default function Statistics() {
           level={1}
           kicker="Data"
           title={`${siteConfig.shortName} at a glance`}
-          description="Key figures for the municipality — who lives here, and what public money means per resident. From the Philippine Statistics Authority and BLGF."
+          description="Key figures for the municipality — who lives here, how the town is changing, and the conditions residents face. From the Philippine Statistics Authority, COMELEC, and PSA poverty estimates."
         />
 
         {/* Tiles */}
@@ -369,75 +602,25 @@ export default function Statistics() {
           </div>
         </div>
 
-        {/* Public money per resident */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-primary-200 bg-gray-50 p-6">
-          <div className="flex items-center gap-2">
-            <Banknote className="h-5 w-5 text-primary-600" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-gray-900">
-              Public money per resident
-            </h2>
-            <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-primary-700 ring-1 ring-inset ring-primary-200">
-              {priorYearSummary.label}
-            </span>
-          </div>
-          <p className="mt-1.5 max-w-2xl text-sm text-gray-600">
-            Dividing Botolan&rsquo;s official {priorYearSummary.label} budget by
-            its {fmt.format(POP_2024)} residents shows what public money means
-            per person.
-          </p>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {[
-              {
-                label: 'Income per resident',
-                value: incomePerCapita,
-                note: 'all sources',
-              },
-              {
-                label: 'From the national NTA',
-                value: ntaPerCapita,
-                note: 'per resident',
-              },
-              {
-                label: 'Spent per resident',
-                value: spendPerCapita,
-                note: 'operating',
-              },
-            ].map(s => (
-              <div
-                key={s.label}
-                className="rounded-xl border border-gray-200 bg-white p-4"
-              >
-                <div className="text-xs text-gray-500">{s.label}</div>
-                <div className="mt-1 font-display text-2xl font-bold text-gray-900">
-                  <CountUp value={s.value} format={n => PESO0.format(n)} />
-                </div>
-                <div className="mt-0.5 text-xs text-gray-500">{s.note}</div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 flex items-start gap-2 text-sm text-gray-600">
-            <Lightbulb
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-500"
-              aria-hidden="true"
-            />
-            <p>
-              Most of this is the national NTA, not locally raised — see the
-              full breakdown on the{' '}
-              <Link
-                to="/budget"
-                className="inline-flex items-center gap-0.5 font-medium text-primary-700 underline"
-              >
-                budget dashboard
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+        {/* A young town — age structure */}
+        <AgeStructure />
+
+        {/* Schools */}
+        <EducationPanel />
+
+        {/* Poverty incidence */}
+        <PovertyPanel />
+
+        {/* Registered voters */}
+        <VotersPanel />
 
         <p className="mt-8 text-xs text-gray-500">
-          Sources: Philippine Statistics Authority (2015 &amp; 2020 Census, 2024
-          POPCEN; median age &amp; households from 2015), via{' '}
+          Sources: Philippine Statistics Authority — Census (population history,
+          2015 age structure, 2024 POPCEN headcount) and official poverty
+          estimates (2006–2023); COMELEC registered voters (2016–2025 — 2016 and
+          2019 via PhilAtlas, 2022 and 2025 via the COMELEC Transparency / Media
+          Server); and this portal&rsquo;s own school directory. Census figures
+          are via{' '}
           <a
             href="https://www.philatlas.com/luzon/r03/zambales/botolan.html"
             target="_blank"
@@ -447,10 +630,9 @@ export default function Statistics() {
             PhilAtlas
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
-          . The latest official headcount is the 2024 POPCEN municipal total; no
-          2025 municipal census exists, and barangay-level 2024 data is not yet
-          fully published. Per-resident figures use the official{' '}
-          {priorYearSummary.label} BLGF SRE budget ÷ the 2024 population.
+          . The latest official headcount is the 2024 POPCEN municipal total;
+          the age breakdown is from the 2015 Census (the most recent published),
+          and barangay-level 2024 data is not yet fully released.
         </p>
       </Section>
     </>

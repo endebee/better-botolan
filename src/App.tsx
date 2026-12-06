@@ -4,6 +4,7 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
 import ScrollToTop from './components/ui/ScrollToTop';
+import ScrollProgress from './components/ui/ScrollProgress';
 import GuidedTour from './components/tour/GuidedTour';
 import Services from './pages/Services';
 import Document from './pages/Document';
@@ -46,6 +47,7 @@ function App() {
               </a>
               <PwaManager />
               <DisclaimerModal />
+              <ScrollProgress />
               <Navbar />
               <ScrollToTop />
               <main id="main-content" tabIndex={-1}>

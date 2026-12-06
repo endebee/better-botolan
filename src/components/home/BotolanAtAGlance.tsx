@@ -9,6 +9,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { quickFacts } from '../../data/facts';
 import { siteConfig } from '../../config/site';
+import Reveal from '../ui/Reveal';
 
 const icons: Record<string, LucideIcon> = {
   population: Users,
@@ -39,21 +40,23 @@ export default function BotolanAtAGlance() {
           </h2>
 
           <dl className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
-            {quickFacts.map(fact => {
+            {quickFacts.map((fact, i) => {
               const Icon = icons[fact.id] ?? Layers;
               return (
-                <div key={fact.id} title={fact.detail}>
-                  <dt className="flex items-center gap-2 text-sm text-gray-600">
-                    <Icon
-                      className="h-4 w-4 text-primary-600"
-                      aria-hidden="true"
-                    />
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
-                    {fact.value}
-                  </dd>
-                </div>
+                <Reveal key={fact.id} index={i}>
+                  <div title={fact.detail}>
+                    <dt className="flex items-center gap-2 text-sm text-gray-600">
+                      <Icon
+                        className="h-4 w-4 text-primary-600"
+                        aria-hidden="true"
+                      />
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
+                      {fact.value}
+                    </dd>
+                  </div>
+                </Reveal>
               );
             })}
           </dl>
