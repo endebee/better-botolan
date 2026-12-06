@@ -64,6 +64,20 @@ const STEPS: Step[] = [
   },
 ];
 
+const ONBOARDING_KEY = 'bb-onboarding:v1';
+const START_TOUR_EVENT = 'bb-start-tour';
+
+/** Whether the first-run onboarding has been completed. The onboarding flow is
+ *  what offers the tour to brand-new visitors, so the auto-welcome below only
+ *  fires once onboarding is done (otherwise both would appear at once). */
+function onboardingDone(): boolean {
+  try {
+    return localStorage.getItem(ONBOARDING_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 function readSeen(): boolean {
   try {
     return localStorage.getItem(SEEN_KEY) === '1';
@@ -121,9 +135,10 @@ export default function GuidedTour() {
       Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   );
 
-  // First-visit welcome prompt, once.
+  // First-visit welcome prompt, once — but only after onboarding is done, since
+  // the onboarding flow is what offers the tour to brand-new visitors.
   useEffect(() => {
-    if (readSeen()) return;
+    if (readSeen() || !onboardingDone()) return;
     const t = setTimeout(() => setShowWelcome(true), 1200);
     return () => clearTimeout(t);
   }, []);
@@ -133,6 +148,13 @@ export default function GuidedTour() {
     setStep(0);
     setActive(true);
   }, []);
+
+  // Let the onboarding flow (or anything else) start the tour on demand.
+  useEffect(() => {
+    const onStart = () => start();
+    window.addEventListener(START_TOUR_EVENT, onStart);
+    return () => window.removeEventListener(START_TOUR_EVENT, onStart);
+  }, [start]);
 
   const end = useCallback(() => {
     setActive(false);

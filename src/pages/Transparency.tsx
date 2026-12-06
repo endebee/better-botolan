@@ -100,13 +100,13 @@ export default function Transparency() {
               recent sample is listed below; the full official register has{' '}
               {RESOLUTIONS_TOTAL} records.
             </p>
-            <a
-              href="#resolutions"
+            <Link
+              to="/ordinances"
               className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700"
             >
-              See recent resolutions
+              Browse ordinances &amp; resolutions
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
           </article>
 
           {/* Public notices: placeholder */}
@@ -173,15 +173,24 @@ export default function Transparency() {
               </li>
             ))}
           </ul>
-          <a
-            href={RESOLUTIONS_SOURCE}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700"
-          >
-            View the full official register
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              to="/ordinances"
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700"
+            >
+              Browse all ordinances &amp; resolutions
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a
+              href={RESOLUTIONS_SOURCE}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-gray-900"
+            >
+              View the full official register
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </section>
 
         <div className="mt-8 border border-gray-200 bg-gray-50 p-6">

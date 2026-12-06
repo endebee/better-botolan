@@ -14,6 +14,8 @@ export interface Resolution {
   date: string; // ISO date
   summary: string;
   vote?: string;
+  /** Defaults to 'resolution' when omitted. */
+  kind?: 'resolution' | 'ordinance';
 }
 
 export const RESOLUTIONS_SOURCE =
@@ -80,3 +82,64 @@ export const recentResolutions: Resolution[] = [
     vote: 'Approved, unanimous',
   },
 ];
+
+/**
+ * Municipal ordinances (local laws enacted by the Sangguniang Bayan).
+ *
+ * SCAFFOLD — seeded only with ordinances that are verifiable from the
+ * resolutions above (the two 2026 supplemental-budget ordinances). The
+ * official register lists more; add them here as they are confirmed, and
+ * drop the PDF into `src/assets/ordinances/` (see documentForNumber).
+ */
+export const ordinances: Resolution[] = [
+  {
+    number: 'Ord. 02-2026',
+    kind: 'ordinance',
+    date: '2026-08-24',
+    summary:
+      'Supplemental Budget No. 02 — appropriates PHP 8,897,749.00 from reversion of appropriations. Enacted through Resolution No. 111-2026.',
+    vote: 'Approved, unanimous',
+  },
+  {
+    number: 'Ord. 01-2026',
+    kind: 'ordinance',
+    date: '2026-08-15',
+    summary:
+      'Supplemental Budget No. 01 — appropriates PHP 5,550,400.00 from reversion of savings and appropriations. Enacted through Resolution No. 63-2026.',
+    vote: 'Approved, unanimous',
+  },
+];
+
+/**
+ * Drop-in documents. Add a PDF to `src/assets/ordinances/` named with the
+ * record number and kind, e.g. `Ord-02-2026.pdf` or `Res-116-2026.pdf`, and
+ * it is matched to its record automatically (no runtime 404s). Until a file
+ * is added, the page links to the official register instead.
+ */
+const ordinanceDocs = import.meta.glob('../assets/ordinances/*.{pdf,PDF}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+/** Resolve a dropped-in PDF for a record, or undefined if none added yet. */
+export function documentForNumber(
+  number: string,
+  kind: 'resolution' | 'ordinance'
+): string | undefined {
+  const digits = number.replace(/\D/g, ''); // e.g. "022026"
+  for (const [path, url] of Object.entries(ordinanceDocs)) {
+    const file = (path.split('/').pop() ?? '').toLowerCase();
+    const kindOk =
+      kind === 'ordinance' ? /\bord/i.test(file) : /\bres/i.test(file);
+    if (kindOk && file.replace(/\D/g, '').endsWith(digits)) return url;
+  }
+  return undefined;
+}
+
+/** All legislation (ordinances + resolutions), newest first. */
+export const allLegislation: Resolution[] = [
+  ...ordinances,
+  ...recentResolutions,
+]
+  .map(r => ({ ...r, kind: r.kind ?? ('resolution' as const) }))
+  .sort((a, b) => b.date.localeCompare(a.date));

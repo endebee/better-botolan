@@ -21,12 +21,13 @@ import Schools from './pages/Schools';
 import Barangays from './pages/Barangays';
 import BarangayDetail from './pages/BarangayDetail';
 import Hotlines from './pages/Hotlines';
-import DisclaimerModal from './components/ui/DisclaimerModal';
+import Onboarding from './components/onboarding/Onboarding';
 import PwaManager from './components/pwa/PwaManager';
 import Government from './pages/Government';
 import Search from './pages/Search';
 import Projects from './pages/Projects';
 import Transparency from './pages/Transparency';
+import Ordinances from './pages/Ordinances';
 import FullDisclosure from './pages/FullDisclosure';
 import AuditedFinances from './pages/AuditedFinances';
 import CitizensCharter from './pages/CitizensCharter';
@@ -46,7 +47,7 @@ function App() {
                 Skip to main content
               </a>
               <PwaManager />
-              <DisclaimerModal />
+              <Onboarding />
               <ScrollProgress />
               <Navbar />
               <ScrollToTop />
@@ -99,6 +100,25 @@ function App() {
                     path="/contact"
                     element={<StaticPage key="contact" slug="contact" />}
                   />
+                  <Route
+                    path="/privacy"
+                    element={<StaticPage key="privacy" slug="privacy" />}
+                  />
+                  <Route
+                    path="/terms"
+                    element={<StaticPage key="terms" slug="terms" />}
+                  />
+                  <Route
+                    path="/accessibility"
+                    element={
+                      <StaticPage key="accessibility" slug="accessibility" />
+                    }
+                  />
+                  <Route
+                    path="/disclaimer"
+                    element={<StaticPage key="disclaimer" slug="disclaimer" />}
+                  />
+                  <Route path="/ordinances" element={<Ordinances />} />
                   <Route path="/:lang/:documentSlug" element={<Document />} />
                   <Route path="/:documentSlug" element={<Document />} />
                 </Routes>
