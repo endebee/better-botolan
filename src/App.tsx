@@ -28,6 +28,10 @@ import Search from './pages/Search';
 import Projects from './pages/Projects';
 import Transparency from './pages/Transparency';
 import Ordinances from './pages/Ordinances';
+import Faq from './pages/Faq';
+import EServices from './pages/EServices';
+import Notices from './pages/Notices';
+import AlertBanner from './components/alerts/AlertBanner';
 import FullDisclosure from './pages/FullDisclosure';
 import AuditedFinances from './pages/AuditedFinances';
 import CitizensCharter from './pages/CitizensCharter';
@@ -49,6 +53,7 @@ function App() {
               <PwaManager />
               <Onboarding />
               <ScrollProgress />
+              <AlertBanner />
               <Navbar />
               <ScrollToTop />
               <main id="main-content" tabIndex={-1}>
@@ -119,6 +124,9 @@ function App() {
                     element={<StaticPage key="disclaimer" slug="disclaimer" />}
                   />
                   <Route path="/ordinances" element={<Ordinances />} />
+                  <Route path="/faq" element={<Faq />} />
+                  <Route path="/eservices" element={<EServices />} />
+                  <Route path="/notices" element={<Notices />} />
                   <Route path="/:lang/:documentSlug" element={<Document />} />
                   <Route path="/:documentSlug" element={<Document />} />
                 </Routes>

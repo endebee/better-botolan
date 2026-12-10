@@ -25,6 +25,10 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import SEO from '../components/SEO';
 import OfflineReadyBadge from '../components/pwa/OfflineReadyBadge';
 import BotolanMap from '../components/map/BotolanMap';
+import WeatherForecast, {
+  WeatherTip,
+} from '../components/preparedness/WeatherForecast';
+import EmergencyKit from '../components/preparedness/EmergencyKit';
 import { useWeather, weatherLabel } from '../hooks/useWeather';
 import {
   evacuationCenters,
@@ -166,6 +170,7 @@ export default function Preparedness() {
                     value={`${weather.humidity}%`}
                   />
                 </div>
+                <WeatherTip weather={weather} />
               </>
             ) : (
               <p className="mt-4 text-sm text-gray-500">
@@ -202,6 +207,9 @@ export default function Preparedness() {
             </div>
           </div>
         </div>
+
+        {/* 7-day forecast + 24h rain outlook */}
+        <WeatherForecast />
 
         {/* Pinatubo / volcano */}
         <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -282,6 +290,18 @@ export default function Preparedness() {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Interactive go-bag checklist */}
+        <div className="mt-12">
+          <SectionHeading
+            kicker="Pack ahead"
+            title="Your emergency kit"
+            description="A ready go-bag means you can leave in minutes. Tick off what you have — your progress saves automatically."
+          />
+          <div className="mt-6">
+            <EmergencyKit />
+          </div>
         </div>
 
         {/* What to do — interactive guide */}

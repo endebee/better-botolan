@@ -77,6 +77,21 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/eservices" className={linkClass}>
+                  e-Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/notices" className={linkClass}>
+                  Public notices
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className={linkClass}>
+                  FAQ
+                </Link>
+              </li>
+              <li>
                 <a
                   href={siteConfig.nationalHotlinesUrl}
                   target="_blank"

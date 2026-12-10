@@ -1,5 +1,6 @@
 import Hero from '../components/sections/Hero';
 import BotolanAtAGlance from '../components/home/BotolanAtAGlance';
+import BarangayMapSection from '../components/home/BarangayMapSection';
 import ServicesSection from '../components/home/ServicesSection';
 import DiscoverBotolan from '../components/home/DiscoverBotolan';
 import ExchangeRates from '../components/home/ExchangeRates';
@@ -19,6 +20,7 @@ const Home: React.FC = () => {
       <main className="flex-grow">
         <Hero />
         <BotolanAtAGlance />
+        <BarangayMapSection />
         <ServicesSection />
         <DiscoverBotolan />
         <ExchangeRates />
