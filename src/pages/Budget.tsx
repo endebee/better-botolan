@@ -226,7 +226,7 @@ export default function Budget() {
     <>
       <SEO
         title="Where the Money Goes — Budget"
-        description={`A plain-language look at how the Municipality of ${siteConfig.shortName}, Zambales raises and spends public money.`}
+        description={`Look at how the Municipality of ${siteConfig.shortName}, Zambales raises and spends public money.`}
         keywords={`${siteConfig.shortName} budget, transparency, spending, NTA, SRE`}
       />
       <Section className="p-3 mb-12">
@@ -242,7 +242,7 @@ export default function Budget() {
           level={1}
           kicker="Transparency"
           title="Where the money goes"
-          description="A plain-language look at how Botolan raises and spends public money — so residents, students and researchers can study it clearly."
+          description="look at how Botolan raises and spends public money so residents, students and researchers can study it clearly."
         />
 
         {/* Current period label */}

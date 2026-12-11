@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Star, X } from 'lucide-react';
 import { getMuni } from '../../data/zambalesMunicipalities';
 import { getMuniProfile } from '../../data/zambalesMuniProfiles';
@@ -47,7 +48,7 @@ export default function MuniProfileModal({
     { label: 'Growth', value: `+${fmt.format(change)} (${changePct}%)` },
   ];
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[80] flex items-center justify-center bg-ed-ink/70 p-4"
       onClick={onClose}
@@ -110,6 +111,7 @@ export default function MuniProfileModal({
           compiled from public sources (Wikipedia, DILG Zambales); condensed.
         </p>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
