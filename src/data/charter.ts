@@ -80,6 +80,7 @@ export const charterOffices: CharterOffice[] = [
   },
   {
     name: "Municipal Civil Registrar's Office",
+    head: 'Dr. Clevelyn D. Deliquiña',
     source:
       "Municipal Civil Registry Office Citizen's Charter, Municipality of Botolan",
   },
