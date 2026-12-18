@@ -29,6 +29,7 @@ import WeatherForecast, {
   WeatherTip,
 } from '../components/preparedness/WeatherForecast';
 import EmergencyKit from '../components/preparedness/EmergencyKit';
+import CriticalFacilities from '../components/preparedness/CriticalFacilities';
 import { useWeather, weatherLabel } from '../hooks/useWeather';
 import {
   evacuationCenters,
@@ -290,6 +291,11 @@ export default function Preparedness() {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Critical facilities (open data) */}
+        <div className="mt-12">
+          <CriticalFacilities />
         </div>
 
         {/* Interactive go-bag checklist */}

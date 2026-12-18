@@ -83,8 +83,425 @@ export const charterOffices: CharterOffice[] = [
     source:
       "Municipal Civil Registry Office Citizen's Charter, Municipality of Botolan",
   },
+
+  {
+    name: 'Office of the Municipal Accountant',
+    head: 'Mr. Don Mark D. Dolojan, CPA',
+    source:
+      "Office of the Municipal Accountant Citizen's Charter, Municipality of Botolan (transcribed on-site; some figures to confirm from a clearer copy).",
+    feedback: [
+      'Accomplish our Customer Feedback Form available in the offices and drop it in the Drop Box at the Public Assistance and Complaints Desk.',
+      'Talk to the Public Assistance and Complaints Desk Officer-of-the-Day, or the head of office, Mr. Don Mark D. Dolojan, CPA, Municipal Accountant.',
+      'If you are not satisfied with the service, written or verbal complaints shall be immediately attended to by the Officer-of-the-Day at the Public Assistance and Complaints Desk.',
+      'Contact us at mo.botolanga@gmail.com or 0908 896 6902 (contact details to confirm).',
+    ],
+  },
 ];
 
+const ACCOUNTANT = 'Office of the Municipal Accountant';
+
+/**
+ * The 6 official services of the Office of the Municipal Accountant,
+ * transcribed on-site from the published Citizen's Charter. All fees are
+ * "None". A few processing figures were blurred in the source photo and are
+ * marked "(to confirm)" until a clearer copy is supplied.
+ */
+export const accountantServices: CharterService[] = [
+  {
+    service:
+      'Certification of PhilHealth Premium Contribution & Remittance (Officials & Employees)',
+    office: ACCOUNTANT,
+    note: 'Internal service (G2G) — for municipal officials and employees. Shows the 6-month breakdown of contributions with OR number and date of remittance.',
+    official: true,
+    requirements: [
+      { text: 'Application Form', source: 'Municipal Accounting Office' },
+    ],
+    fee: 'None',
+    processingTime: 'About 28 minutes (to confirm)',
+    totalFee: 'None',
+    totalTime: 'About 28 minutes (to confirm)',
+    steps: [
+      {
+        clientStep: 'Fill out the request form at the office.',
+        agencyAction: 'Give the application form to the official/employee.',
+        fee: 'None',
+        time: '3 minutes',
+        responsible: ['Senior Bookkeeper'],
+      },
+      {
+        clientStep: 'Submit the application form to the assigned staff.',
+        agencyAction:
+          'Receive the application form and check for completeness; ask the client to sit down and wait.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Senior Bookkeeper'],
+      },
+      {
+        agencyAction: 'Verify records.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction: 'Prepare the certification.',
+        fee: 'None',
+        time: '3–5 minutes',
+        responsible: ['Senior Bookkeeper'],
+      },
+      {
+        agencyAction:
+          'Forward the prepared document to the Municipal Accountant for evaluation and signature.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Senior Bookkeeper'],
+      },
+      {
+        clientStep: 'Receive the requested certification.',
+        agencyAction: 'Issue the certification.',
+        fee: 'None',
+        time: '2 minutes',
+        responsible: ['Senior Bookkeeper'],
+      },
+    ],
+  },
+  {
+    service:
+      'Technical Assistance on Barangay Officials’ Queries (Barangay Financial Transactions)',
+    office: ACCOUNTANT,
+    note: 'Internal service (G2G) — for barangay officials. The Central Barangay Accounting Unit is under the direct supervision of the Municipal Accountant.',
+    official: true,
+    requirements: ['None'],
+    fee: 'None',
+    processingTime: '35 minutes',
+    totalFee: 'None',
+    totalTime: '35 minutes',
+    steps: [
+      {
+        clientStep: 'Barangay officials seek advice.',
+        agencyAction:
+          'Inform the barangay officials to sit down and ask about their queries.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        clientStep: 'Refer their queries.',
+        agencyAction:
+          'Give advice on the queries in accordance with rules and regulations.',
+        fee: 'None',
+        time: '30 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+    ],
+  },
+  {
+    service:
+      'Certificate of Creditable Tax Withheld at Source (BIR Forms 2306 & 2307)',
+    office: ACCOUNTANT,
+    note: 'External service (G2C) — for suppliers/payees subject to income and expanded withholding tax.',
+    official: true,
+    legalBasis: 'BIR Forms 2306 & 2307',
+    requirements: [
+      { text: 'BIR Form 2306 & 2307', source: 'Municipal Accounting Office' },
+    ],
+    fee: 'None',
+    processingTime: '15 minutes',
+    totalFee: 'None',
+    totalTime: '15 minutes',
+    steps: [
+      {
+        clientStep:
+          'Secure a copy of BIR Form 2306 & 2307; inform the assigned staff of the request.',
+        agencyAction: 'Inform the client to sit down and wait.',
+        fee: 'None',
+        time: '3 minutes',
+        responsible: ['Mgt. & Audit Analyst'],
+      },
+      {
+        clientStep: 'Take a seat in the waiting area.',
+        agencyAction: 'Prepare BIR Form 2306 & 2307.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Mgt. & Audit Analyst'],
+      },
+      {
+        agencyAction:
+          'Forward the prepared documents to the Municipal Accountant for evaluation and signature.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        clientStep:
+          'Receive the signed BIR forms and sign the logbook for acknowledgment.',
+        agencyAction: 'Release the signed form to the payee.',
+        fee: 'None',
+        time: '2 minutes',
+        responsible: ['Mgt. & Audit Analyst'],
+      },
+    ],
+  },
+  {
+    service: 'Pre-Audit of Claims for Supplies & Infrastructure Projects',
+    office: ACCOUNTANT,
+    note: 'External service (G2C) — for suppliers and contractors. Claims are pre-audited to comply with COA rules and regulations.',
+    official: true,
+    legalBasis: 'COA Circular 2012-001',
+    requirements: [
+      {
+        text: 'Pertinent supporting documents per COA Circular 2012-001 (Revised Documentary Requirements for Common Government Transactions)',
+        source: 'From the concerned office',
+      },
+    ],
+    fee: 'None',
+    processingTime: 'Within 2 days + about 91 minutes (to confirm)',
+    totalFee: 'None',
+    totalTime: 'Within 2 days + about 91 minutes (to confirm)',
+    steps: [
+      {
+        clientStep:
+          'Submit the OBR and supporting documents from the Budget Office.',
+        agencyAction:
+          'Accept the OBR and supporting documents and record them in the logbook.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Mgt. & Audit Analyst'],
+      },
+      {
+        agencyAction: 'Forward the documents to the Municipal Accountant.',
+        fee: 'None',
+        time: '2 minutes',
+        responsible: ['Mgt. & Audit Analyst'],
+      },
+      {
+        agencyAction:
+          'Evaluate the documents for completeness, correctness, signatures and duplicate copies (procurement mode: Shopping ≈ 1 hour; Public Bidding ≈ within 2 days).',
+        fee: 'None',
+        time: '30 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction: 'If complete, compute the necessary tax (if any).',
+        fee: 'None',
+        time: '15 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction: 'Prepare the Disbursement Voucher.',
+        fee: 'None',
+        time: '20 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction: 'Prepare the journal entry.',
+        fee: 'None',
+        time: '10 minutes (to confirm)',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'If it lacks supporting documents or signatures, return it to the office in charge with notation and record the returned documents in the logbook.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'Forward the Disbursement Voucher to the Municipal Accountant for signature.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'Transmit the signed Disbursement Voucher to the Office of the Mayor for approval.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        agencyAction:
+          'Receive the approved Disbursement Voucher from the Mayor’s Office.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        agencyAction:
+          'Detach all supporting documents, record and assign the DV number in the logbook, and release the DV to the Municipal Treasurer for preparation of the check.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+    ],
+  },
+  {
+    service:
+      'Pre-Audit of Claims for Utility (Electricity & Water) and Communication (Telephone & Internet)',
+    office: ACCOUNTANT,
+    note: 'External service (G2C) — for payees. Utility, communication and internet claims are pre-audited to comply with COA rules.',
+    official: true,
+    legalBasis: 'COA rules and regulations',
+    requirements: [
+      { text: 'Billing Statement', source: 'From the concerned office' },
+      { text: 'Obligation Request', source: 'From the concerned office' },
+      'Required documents must be complete and properly signed',
+    ],
+    fee: 'None',
+    processingTime: '3 hours and 12 minutes',
+    totalFee: 'None',
+    totalTime: '3 hours and 12 minutes',
+    steps: [
+      {
+        clientStep:
+          'Submit the OBR and supporting documents from the Budget Office.',
+        agencyAction:
+          'Accept the OBR and supporting documents and record them in the logbook.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Mgt. & Audit Analyst'],
+      },
+      {
+        agencyAction: 'Forward the documents to the Municipal Accountant.',
+        fee: 'None',
+        time: '2 minutes',
+        responsible: ['Mgt. & Audit Analyst'],
+      },
+      {
+        agencyAction:
+          'Evaluate the documents for completeness, correctness, signatures and duplicate copies.',
+        fee: 'None',
+        time: '30 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction: 'If complete, compute the necessary tax (if any).',
+        fee: 'None',
+        time: '15 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction: 'Prepare the Disbursement Voucher.',
+        fee: 'None',
+        time: '20 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction: 'Prepare the journal entry.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'If it lacks supporting documents or signatures, return it to the office in charge with notation and record it in the logbook.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'Forward the Disbursement Voucher to the Municipal Accountant for signature.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'Transmit the signed Disbursement Voucher to the Office of the Mayor for approval.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        agencyAction:
+          'Receive the approved Disbursement Voucher from the Mayor’s Office.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        agencyAction:
+          'Detach supporting documents, record and assign the DV number, and release the DV to the Municipal Treasurer for preparation of the check.',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        clientStep:
+          'The Office of the Municipal Treasurer submits the approved DV and signed checks.',
+        agencyAction:
+          'Receive the approved Disbursement Voucher and signed checks from the Office of the Municipal Treasurer.',
+        fee: 'None',
+        time: '15 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        agencyAction:
+          'Prepare the Accountant’s Advice of Checks Issued & Cancelled (ACIC).',
+        fee: 'None',
+        time: '30 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'Forward the ACIC to the Municipal Accountant for approval.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        agencyAction:
+          'Release the approved DV and signed checks, together with the ACIC, to the Office of the Municipal Treasurer.',
+        fee: 'None',
+        time: '5 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+    ],
+  },
+  {
+    service:
+      'Financial Assistance Claims thru AICS (Assistance for Individuals in Crisis Situation)',
+    office: ACCOUNTANT,
+    note: 'External service (G2C). AICS provides emergency assistance to individuals or families in crisis, in forms based on the MSWDO needs assessment. Documents are forwarded to Accounting for pre-audit.',
+    official: true,
+    requirements: [
+      {
+        text: 'Approved social case study report, certificate of eligibility, and other supporting documents (secure all requirements)',
+        source: 'MSWDO',
+      },
+    ],
+    fee: 'None',
+    processingTime: '20 minutes',
+    totalFee: 'None',
+    totalTime: '20 minutes',
+    steps: [
+      {
+        clientStep: 'Inform the assigned staff of the request.',
+        agencyAction: 'Inform the client to sit down and wait.',
+        fee: 'None',
+        time: '3 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+      {
+        clientStep: 'Submit the required documents.',
+        agencyAction:
+          'Accept the documents and start processing them; check the attachments and evaluate for completeness and correctness. If complete, forward to the Municipal Accountant for final review and signature. If incomplete, return to the MSWDO with notation (processing time then depends on the MSWDO).',
+        fee: 'None',
+        time: '10 minutes',
+        responsible: ['Municipal Accountant'],
+      },
+      {
+        clientStep: 'Receive the processed documents.',
+        agencyAction:
+          'Advise the client to proceed to the Treasurer’s Office for the release of the check.',
+        fee: 'None',
+        time: '2 minutes',
+        responsible: ['Municipal Accounting Office'],
+      },
+    ],
+  },
+];
 const ASSESSOR = "Municipal Assessor's Office";
 const MCR = "Municipal Civil Registrar's Office";
 

@@ -416,10 +416,9 @@ export default function AuditedFinances() {
           Audited Finances
         </Heading>
         <Text className="mt-2 max-w-3xl text-gray-700">
-          These figures are not self-reported. They come from the{' '}
-          <strong>{COA_ISSUER}</strong> Annual Audit Reports for{' '}
-          {siteConfig.name}, Calendar Years 2020–2025 — the independent national
-          auditor's own examination of the municipality's books.
+          They come from the <strong>{COA_ISSUER}</strong> Annual Audit Reports
+          for {siteConfig.name}, Calendar Years 2020–2025 the independent
+          national auditor's own examination of the municipality's books.
         </Text>
 
         {/* What a qualified opinion means */}
@@ -523,12 +522,11 @@ export default function AuditedFinances() {
                 classification inconsistency in 2023–2024.)
               </p>
               <p className="mt-2">
-                <strong>Reconciled with the source:</strong> every year&rsquo;s
-                NTA matches the official <strong>DBM COMPASS</strong> allocation
-                and the COA audit to the peso. The audited figures above add a
-                small share of other national taxes on top of the pure NTA, so
-                they run a few thousand pesos above the DBM allocation in
-                2022–2024.
+                <strong>Source:</strong> every year&rsquo;s NTA matches the
+                official <strong>DBM COMPASS</strong> allocation and the COA
+                audit to the peso. The audited figures above add a small share
+                of other national taxes on top of the pure NTA, so they run a
+                few thousand pesos above the DBM allocation in 2022–2024.
               </p>
             </div>
           </div>

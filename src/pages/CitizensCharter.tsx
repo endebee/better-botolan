@@ -19,6 +19,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import SEO from '../components/SEO';
 import ServiceDetailModal from '../components/charter/ServiceDetailModal';
 import {
+  accountantServices,
   assessorServices,
   charterOffices,
   charterServices,
@@ -32,6 +33,7 @@ import { cn } from '../lib/utils';
 const allServices: CharterService[] = [
   ...assessorServices,
   ...mcrServices,
+  ...accountantServices,
   ...charterServices,
 ];
 

@@ -10,6 +10,8 @@ import {
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import SpecialFunds from '../components/transparency/SpecialFunds';
+import DisclosureCard from '../components/transparency/DisclosureCard';
 import SEO from '../components/SEO';
 import {
   FDP_ABOUT,
@@ -24,11 +26,7 @@ const groupIcon: Record<DisclosureDoc['group'], LucideIcon> = {
   Procurement: Package,
   'Special Funds': Landmark,
 };
-const groups: DisclosureDoc['group'][] = [
-  'Budget & Finance',
-  'Procurement',
-  'Special Funds',
-];
+const groups: DisclosureDoc['group'][] = ['Budget & Finance', 'Procurement'];
 
 export default function FullDisclosure() {
   return (
@@ -98,34 +96,14 @@ export default function FullDisclosure() {
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {docs.map(doc => (
-                    <div
-                      key={doc.name}
-                      className="flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-[var(--bb-shadow-card)]"
-                    >
-                      <h3 className="font-semibold text-gray-900">
-                        {doc.name}
-                      </h3>
-                      <p className="mt-1 flex-1 text-sm text-gray-600">
-                        {doc.description}
-                      </p>
-                      <a
-                        href={FDP_PORTAL}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700"
-                      >
-                        Find on FDP Portal
-                        <ExternalLink
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </div>
+                    <DisclosureCard key={doc.name} doc={doc} />
                   ))}
                 </div>
               </div>
             );
           })}
+          {/* Special Funds — with figures & plain-language meaning */}
+          <SpecialFunds />
         </div>
 
         <p className="mt-10 text-xs text-gray-500">
